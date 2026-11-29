@@ -1,8 +1,5 @@
-@font-face {
-  font-family: "osifont";
-  src: url("https://cdn.jsdelivr.net/gh/hikikomori82/osifont@master/osifont.ttf") format("truetype");
-  font-display: swap;
-}
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/iosevka/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/iosevka/700.css");
 
 :root {
   --wdark-bg: rgb(40, 44, 52);
@@ -24,7 +21,7 @@
   --ink-muted: rgb(146, 154, 168);
   --shadow-box: 0 0 0 1px rgb(10, 12, 16), 0 6px 16px rgba(0, 0, 0, 0.72);
 
-  --font-kicad: "osifont", "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-kicad: "Iosevka", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body.theme-light {
@@ -697,7 +694,7 @@ html, body {
 }
 
 .terminal-shot {
-  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-family: var(--font-kicad);
   font-size: 12px;
   line-height: 1.38;
   color: #e6edf3;

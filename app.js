@@ -97,7 +97,7 @@
           txt.setAttribute("x", x1 + 6);
           txt.setAttribute("y", yMid + 3.5);
           txt.setAttribute("fill", "#ffffff");
-          txt.setAttribute("font-family", "Share Tech Mono, monospace");
+          txt.setAttribute("font-family", "Iosevka, monospace");
           txt.setAttribute("font-size", "10");
           txt.textContent = label;
           busesG.appendChild(txt);
@@ -345,7 +345,11 @@
   }
 
   function getFootprint(m) {
-    return { x: m.x, y: m.y - 20, w: m.w, h: m.h + 60 };
+    return { x: m.x - 20, y: m.y - 20, w: m.w + 40, h: m.h + 55 };
+  }
+
+  function getInnerBoundsFootprint(m) {
+    return { x: m.x, y: m.y - 20, w: m.w, h: m.h + 55 };
   }
 
   function rectsOverlap(a, b, pad) {
@@ -422,10 +426,10 @@
 
     for (const other of allMods) {
       if (other.id === m.id) continue;
-      blockRect(other.x - 10, other.y - 20, other.w + 20, other.h + 50);
+      blockRect(other.x - 10, other.y - 20, other.w + 20, other.h + 55);
     }
 
-    blockRect(m.x, m.y - 20, m.w, m.h + 50);
+    blockRect(m.x, m.y, m.w, m.h);
 
     const busGX = toGX(busX);
     const busMinGY = toGY(Math.max(MIN_Y, busTopY));
@@ -691,21 +695,22 @@
     ];
 
     function isPositionValid(mod, nx, ny) {
+      const ib = getInnerBoundsFootprint({ ...mod, x: nx, y: ny });
       const fp = getFootprint({ ...mod, x: nx, y: ny });
 
-      if (fp.x < 40 || fp.x + fp.w > 1160 || fp.y < 40 || fp.y + fp.h > 640) {
+      if (ib.x < 40 || ib.x + ib.w > 1160 || ib.y < 40 || ib.y + ib.h > 640) {
         return false;
       }
 
       const titleBlock = { x: 800, y: 540, w: 360, h: 100 };
-      if (rectsOverlap(fp, titleBlock, 0)) return false;
+      if (rectsOverlap(ib, titleBlock, 0)) return false;
 
       const headerZone = { x: 120, y: 40, w: 460, h: 60 };
-      if (rectsOverlap(fp, headerZone, 0)) return false;
+      if (rectsOverlap(ib, headerZone, 0)) return false;
 
-      if (rectIntersectsSegment(fp, 120, 80, 580, 80, 8)) return false;
-      if (rectIntersectsSegment(fp, 580, 80, BUS_X, BUS_TOP_Y, 8)) return false;
-      if (rectIntersectsSegment(fp, BUS_X, BUS_TOP_Y, BUS_X, currentBusBottomY, 8)) return false;
+      if (rectIntersectsSegment(ib, 120, 80, 580, 80, 12)) return false;
+      if (rectIntersectsSegment(ib, 580, 80, BUS_X, BUS_TOP_Y, 12)) return false;
+      if (rectIntersectsSegment(ib, BUS_X, BUS_TOP_Y, BUS_X, currentBusBottomY, 12)) return false;
 
       for (const other of modules) {
         if (other.id === mod.id) continue;
@@ -874,11 +879,12 @@
     } catch (_) {}
 
     function isProjModValid(mod, nx, ny) {
+      const ib = getInnerBoundsFootprint({ ...mod, x: nx, y: ny });
       const fp = getFootprint({ ...mod, x: nx, y: ny });
-      if (fp.x < 40 || fp.x + fp.w > 1160 || fp.y < 40 || fp.y + fp.h > 640) return false;
+      if (ib.x < 40 || ib.x + ib.w > 1160 || ib.y < 40 || ib.y + ib.h > 640) return false;
       const titleBlock = { x: 800, y: 540, w: 360, h: 100 };
-      if (rectsOverlap(fp, titleBlock, 0)) return false;
-      if (rectIntersectsSegment(fp, busX, busYTop, busX, busYBottom, 8)) return false;
+      if (rectsOverlap(ib, titleBlock, 0)) return false;
+      if (rectIntersectsSegment(ib, busX, busYTop, busX, busYBottom, 12)) return false;
       for (const other of projMods) {
         if (other.id === mod.id) continue;
         if (rectsOverlap(fp, getFootprint(other), 0)) return false;
@@ -891,8 +897,8 @@
       if (nx < 80 || nx > 1120 || nyTop < 60 || nyTop > maxTop) return false;
       const bBottom = Math.max(nyTop + 40, ...projMods.map(m => m.y + m.h / 2 - 20));
       for (const m of projMods) {
-        const fp = getFootprint(m);
-        if (rectIntersectsSegment(fp, nx, nyTop, nx, bBottom, 8)) return false;
+        const ib = getInnerBoundsFootprint(m);
+        if (rectIntersectsSegment(ib, nx, nyTop, nx, bBottom, 12)) return false;
       }
       return true;
     }
