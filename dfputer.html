@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFPuter — asadpetwalker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dfputer">
+  <div class="app-shell">
+    <header class="top-bar">
+      <nav class="top-tabs" aria-label="Sheet Tabs">
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="index.html">Root</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="projects.html">Projects</a>
+        </div>
+        <div id="tab-wrap-verilog" class="top-tab-wrap active">
+          <a class="top-tab" href="dfputer.html">dfputer.sch</a>
+          <button id="btn-close-verilog" class="tab-close" type="button" title="Close tab">×</button>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="about.html">About Me</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="contact.html">Contact</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="resume.html">Resume</a>
+        </div>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-theme" class="ui-btn" type="button" title="Toggle Dark / Light Schematic">◐</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="hierarchy-panel" aria-label="Schematic Hierarchy">
+        <div class="hierarchy-header">Schematic Hierarchy</div>
+        <div class="hierarchy-tree">
+          <a class="tree-item" href="index.html">
+            <span class="sheet-icon"></span> Root
+          </a>
+
+          <div class="tree-row tree-indent-1">
+            <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+            <a class="tree-item" href="projects.html">
+              <span class="sheet-icon"></span> ../Projects
+            </a>
+          </div>
+          <div id="projects-children" class="tree-children">
+            <a class="tree-item tree-indent-2 active" href="dfputer.html" data-open-dfputer>
+              <span class="sheet-icon"></span> ../DFPuter
+            </a>
+          </div>
+
+          <div class="tree-row tree-indent-1">
+            <span style="width:18px; flex-shrink:0;"></span>
+            <a class="tree-item" href="about.html">
+              <span class="sheet-icon"></span> ../About Me
+            </a>
+          </div>
+
+          <div class="tree-row tree-indent-1">
+            <span style="width:18px; flex-shrink:0;"></span>
+            <a class="tree-item" href="contact.html">
+              <span class="sheet-icon"></span> ../Contact
+            </a>
+          </div>
+
+          <div class="tree-row tree-indent-1">
+            <span style="width:18px; flex-shrink:0;"></span>
+            <a class="tree-item" href="resume.html">
+              <span class="sheet-icon"></span> ../Resume
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="sheet-stage">
+        <div class="kicad-sheet">
+          <div class="frame-band-top"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <div class="frame-band-bottom"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <div class="frame-band-left"><span>A</span><span>B</span><span>C</span></div>
+          <div class="frame-band-right"><span>A</span><span>B</span><span>C</span></div>
+
+          <div class="kicad-sheet-inner">
+            <div class="subsheet-pad">
+              <div class="subsheet-banner">
+                <h2>/Projects/DFPuter — 16-bit Verilog CPU</h2>
+                <a class="github-link-btn" href="https://github.com/asadpetwalker/DFPuter" target="_blank" rel="noopener noreferrer">
+                  <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                  </svg>
+                  <span>asadpetwalker/DFPuter ↗</span>
+                </a>
+              </div>
+
+              <div class="dfp-section accent">
+                <div class="dfp-sec-head">
+                  <h3>01 // Introduction</h3>
+                  <span class="dfp-ref">Dufocklian Puter (DFPuter)</span>
+                </div>
+                <p>
+                  Dufocklian Puter, or DFPuter, is a 16 bit CPU with 16 bit wide instructions. Computers and how they work have always fascinated me, and as I progressed through my education, the knowledge gap closed, from breadboards to PCBs and now this.
+                </p>
+                <p>
+                  Initially, I didn’t think I would be working on a full blown computer until late in undergrad, but it appears I’ve been proved wrong. Through HackClub ASIC, I had a reason to develop the DFPuter for my club, Stuy Computer Engineering Club (CEC).
+                </p>
+                <p>
+                  I began working on this since the beginning of November, so I’ve had about a month to brush up on verilog syntax, fully cement my knowledge of logic and computer architecture, and implement it properly.
+                </p>
+              </div>
+
+              <div class="dfp-grid-2">
+                <div class="dfp-section">
+                  <div class="dfp-sec-head">
+                    <h3>02 // Specs</h3>
+                    <span class="dfp-ref">U1_SPECS</span>
+                  </div>
+                  <div class="spec-strip">
+                    <span class="spec-chip">16-bit CPU</span>
+                    <span class="spec-chip">16-bit Instructions</span>
+                    <span class="spec-chip">QSPI Programmer</span>
+                    <span class="spec-chip">2 KB / 256 Bytes RAM</span>
+                    <span class="spec-chip">7-State FSM</span>
+                  </div>
+                  <p>
+                    DFPuter features a QSPI Programmer and 2kb or 256 bytes of RAM, with instructions parsed 4 bits apiece across a 16-bit instruction word.
+                  </p>
+                  <p>
+                    Conditional Branching is managed by the <code>JZ</code> (Jump Zero) or <code>JNZ</code> (Jump Not Zero) opcodes, where it checks the zero flag (<code>curr_sflags[0]</code>) updated by the most immediately run opcode, and sets the program counter back to the next 8 bits (<code>{opt1, opt2}</code>).
+                  </p>
+                </div>
+
+                <div class="dfp-section">
+                  <div class="dfp-sec-head">
+                    <h3>03 // Instruction Word &amp; Flags</h3>
+                    <span class="dfp-ref">4-bit Nibble Format</span>
+                  </div>
+                  <table class="bitfield-table" aria-label="16-bit Instruction Format">
+                    <tr>
+                      <th>[15:12]</th>
+                      <th>[11:8]</th>
+                      <th>[7:4]</th>
+                      <th>[3:0]</th>
+                    </tr>
+                    <tr>
+                      <td class="op-cell">opcode</td>
+                      <td>opt1 / R_dest / NST_op</td>
+                      <td>opt2 / R_src1 / imm[7:4]</td>
+                      <td>opt3 / R_src2 / imm[3:0]</td>
+                    </tr>
+                  </table>
+                  <p>
+                    The first 4 bits are the primary opcode, and the next 12 bits depend on the first 4. If it is an <code>NST</code> or <code>EXT</code> opcode, the next 4 bits determine the nested or extended sub-opcode. Otherwise it is typically <code>R_destination</code> or <code>R_read</code>, followed by 2 registers, 1 memory location, or an immediate value.
+                  </p>
+                  <table class="isa-table">
+                    <tr><th>Flag Bit</th><th>Name</th><th>Condition</th></tr>
+                    <tr><td class="isa-code">sflags[0]</td><td class="isa-mnem">Z (Zero)</td><td><code>datout == 8'h00</code></td></tr>
+                    <tr><td class="isa-code">sflags[1]</td><td class="isa-mnem">N (Sign)</td><td><code>datout[7]</code></td></tr>
+                    <tr><td class="isa-code">sflags[2]</td><td class="isa-mnem">C (Carry)</td><td><code>alu_sum[8]</code> / shift out (<code>SHL</code>/<code>SHR</code>)</td></tr>
+                    <tr><td class="isa-code">sflags[3]</td><td class="isa-mnem">V (Overflow)</td><td>Signed overflow on <code>ADD</code> / <code>SUB</code> / <code>CMP</code></td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <div class="dfp-section accent">
+                <div class="dfp-sec-head">
+                  <h3>04 // Instruction Set Architecture (ISA)</h3>
+                  <span class="dfp-ref">defines.vh + ControlUnit.v</span>
+                </div>
+
+                <div class="dfp-grid-2">
+                  <div>
+                    <table class="isa-table">
+                      <tr><th>Hex</th><th>Mnemonic</th><th>Operation / Control</th></tr>
+                      <tr><td class="isa-code">4'h0</td><td class="isa-mnem">NOP</td><td>No operation</td></tr>
+                      <tr><td class="isa-code">4'h1</td><td class="isa-mnem">OP_NST</td><td>Nested opcode (dispatches on <code>opt1</code>)</td></tr>
+                      <tr><td class="isa-code">4'h2</td><td class="isa-mnem">OP_LD</td><td>Load from RAM (enters <code>RETR_MRY</code>)</td></tr>
+                      <tr><td class="isa-code">4'h3</td><td class="isa-mnem">OP_ST</td><td>Store <code>reg_val1</code> to memory (<code>mem_write = 1</code>)</td></tr>
+                      <tr><td class="isa-code">4'h4</td><td class="isa-mnem">OP_LDI</td><td>Load 8-bit immediate <code>{opt1, opt2}</code> → register</td></tr>
+                      <tr><td class="isa-code">4'h5</td><td class="isa-mnem">OP_ADD</td><td><code>reg_val1 + reg_val2</code> (writes reg + Z/N/C/V)</td></tr>
+                      <tr><td class="isa-code">4'h6</td><td class="isa-mnem">OP_SUB</td><td><code>reg_val1 - reg_val2</code> (writes reg + Z/N/C/V)</td></tr>
+                      <tr><td class="isa-code">4'h7</td><td class="isa-mnem">OP_XOR</td><td><code>reg_val1 ^ reg_val2</code> (writes reg + Z/N)</td></tr>
+                      <tr><td class="isa-code">4'h8</td><td class="isa-mnem">OP_OR</td><td><code>reg_val1 | reg_val2</code> (writes reg + Z/N)</td></tr>
+                      <tr><td class="isa-code">4'h9</td><td class="isa-mnem">OP_AND</td><td><code>reg_val1 &amp; reg_val2</code> (writes reg + Z/N)</td></tr>
+                      <tr><td class="isa-code">4'hA</td><td class="isa-mnem">OP_NOT</td><td><code>~reg_val1</code> (writes reg + Z/N)</td></tr>
+                      <tr><td class="isa-code">4'hB</td><td class="isa-mnem">OP_SHL</td><td><code>reg_val1 &lt;&lt; 1</code>, <code>C = reg_val1[7]</code></td></tr>
+                      <tr><td class="isa-code">4'hC</td><td class="isa-mnem">OP_SHR</td><td><code>reg_val1 &gt;&gt; 1</code>, <code>C = reg_val1[0]</code></td></tr>
+                      <tr><td class="isa-code">4'hD</td><td class="isa-mnem">OP_JZ</td><td>Jump to <code>{opt1, opt2}</code> if <code>curr_sflags[0]</code></td></tr>
+                      <tr><td class="isa-code">4'hE</td><td class="isa-mnem">OP_JNZ</td><td>Jump to <code>{opt1, opt2}</code> if <code>!curr_sflags[0]</code></td></tr>
+                      <tr><td class="isa-code">4'hF</td><td class="isa-mnem">OP_EXT</td><td>Extended opcode (dispatches on <code>opt1</code>)</td></tr>
+                    </table>
+                  </div>
+
+                  <div style="display:flex; flex-direction:column; gap:14px;">
+                    <table class="isa-table">
+                      <tr><th>NST (4'h1)</th><th>Mnemonic</th><th>Operation</th></tr>
+                      <tr><td class="isa-code">4'h0</td><td class="isa-mnem">OP_NST_MOV</td><td>Copy <code>reg_val1</code> → register</td></tr>
+                      <tr><td class="isa-code">4'h1</td><td class="isa-mnem">OP_NST_CMP</td><td><code>reg_val1 - reg_val2</code> (flags Z/N/C/V only)</td></tr>
+                      <tr><td class="isa-code">4'h2</td><td class="isa-mnem">OP_NST_KIL</td><td>Kill / halt CPU</td></tr>
+                    </table>
+
+                    <table class="isa-table">
+                      <tr><th>EXT (4'hF)</th><th>Mnemonic</th><th>Operation</th></tr>
+                      <tr><td class="isa-code">4'h0</td><td class="isa-mnem">EXT_KIL</td><td>Extended Kill</td></tr>
+                      <tr><td class="isa-code">4'h1</td><td class="isa-mnem">EXT_PUSH</td><td>Stack Push</td></tr>
+                      <tr><td class="isa-code">4'h2</td><td class="isa-mnem">EXT_POP</td><td>Stack Pop</td></tr>
+                      <tr><td class="isa-code">4'h3</td><td class="isa-mnem">EXT_GREAD</td><td>General Read</td></tr>
+                      <tr><td class="isa-code">4'h4</td><td class="isa-mnem">EXT_GWRITE</td><td>General Write (output to <code>uo_out</code>)</td></tr>
+                    </table>
+
+                    <table class="isa-table">
+                      <tr><th>SPI Cmd</th><th>Mnemonic</th><th>Programmer Action</th></tr>
+                      <tr><td class="isa-code">8'h00</td><td class="isa-mnem">SPI_NOP</td><td>Idle / No-op</td></tr>
+                      <tr><td class="isa-code">8'h01</td><td class="isa-mnem">SPI_WRITE</td><td>Write RAM via QSPI</td></tr>
+                      <tr><td class="isa-code">8'h02</td><td class="isa-mnem">SPI_READ</td><td>Read RAM via QSPI</td></tr>
+                      <tr><td class="isa-code">8'h03</td><td class="isa-mnem">SPI_EXEC</td><td>Begin CPU execution</td></tr>
+                      <tr><td class="isa-code">8'h04</td><td class="isa-mnem">SPI_EXEC_ADDR</td><td>Execute at target address</td></tr>
+                      <tr><td class="isa-code">8'h05</td><td class="isa-mnem">SPI_HALT</td><td>Halt CPU</td></tr>
+                    </table>
+                  </div>
+                </div>
+
+                <div style="padding-top:6px;">
+                  <button id="btn-toggle-rtl" class="ui-btn" type="button">Show ControlUnit.v &amp; defines.vh ▾</button>
+                </div>
+                <pre id="rtl-source-box" class="rtl-code"><code>`default_nettype none
+
+module ControlUnit (
+    input wire [3:0] opcode,
+    input wire [3:0] opt1,
+    input wire [3:0] opt2,
+    input wire [7:0] reg_val1,
+    input wire [7:0] reg_val2,
+    input wire [3:0] curr_sflags,
+    input wire [2:0] state,
+
+    output reg [3:0] sflags,
+    output reg mem_write,
+    output reg reg_write,
+    output reg flag_write,
+    output reg [7:0] datout,
+    output reg [7:0] jmp_target,
+    output reg jmp_en
+);
+
+`include "defines.vh"
+
+wire is_sub = (opcode == `OP_SUB) || (opcode == `OP_NST &amp;&amp; opt1 == `OP_NST_CMP);
+wire [7:0] alu_b = is_sub ? ~reg_val2 : reg_val2;
+wire [8:0] alu_sum = {1'b0, reg_val1} + {1'b0, alu_b} + {8'b0, is_sub};
+
+wire _unused = &amp;{curr_sflags[3:1], 1'b0};
+
+always @(*) begin
+    reg_write  = 1'b0;
+    mem_write  = 1'b0;
+    flag_write = 1'b0;
+    datout     = 8'h00;
+    sflags     = 4'h0;
+    jmp_target = {opt1, opt2};
+    jmp_en     = 1'b0;
+
+    if (state == `EXECUTE) begin
+        case (opcode)
+            `OP_NST: begin
+                case (opt1)
+                    `OP_NST_MOV: begin
+                        datout = reg_val1;
+                        reg_write = 1'b1;
+                    end
+                    `OP_NST_CMP: begin
+                        datout = alu_sum[7:0];
+                        sflags[2] = alu_sum[8];
+                        sflags[3] = (reg_val1[7] ^ reg_val2[7]) &amp;
+                                    (reg_val1[7] ^ datout[7]);
+                        flag_write = 1'b1;
+                    end
+                    `OP_NST_KIL: begin end
+                    default: ;
+                endcase
+            end
+            `OP_ST: begin
+                datout = reg_val1;
+                mem_write = 1'b1;
+            end
+            `OP_LDI: begin
+                datout = {opt1, opt2};
+                reg_write = 1'b1;
+            end
+            `OP_ADD: begin
+                datout = alu_sum[7:0];
+                sflags[2] = alu_sum[8];
+                sflags[3] = ~(reg_val1[7] ^ reg_val2[7]) &amp;
+                            (reg_val1[7] ^ datout[7]);
+                reg_write = 1'b1;
+                flag_write = 1'b1;
+            end
+            `OP_SUB: begin
+                datout = alu_sum[7:0];
+                sflags[2] = alu_sum[8];
+                sflags[3] = (reg_val1[7] ^ reg_val2[7]) &amp;
+                            (reg_val1[7] ^ datout[7]);
+                reg_write = 1'b1;
+                flag_write = 1'b1;
+            end
+            `OP_XOR: begin datout = reg_val1 ^ reg_val2; reg_write = 1'b1; flag_write = 1'b1; end
+            `OP_OR:  begin datout = reg_val1 | reg_val2; reg_write = 1'b1; flag_write = 1'b1; end
+            `OP_AND: begin datout = reg_val1 &amp; reg_val2; reg_write = 1'b1; flag_write = 1'b1; end
+            `OP_NOT: begin datout = ~reg_val1;           reg_write = 1'b1; flag_write = 1'b1; end
+            `OP_SHL: begin datout = reg_val1 &lt;&lt; 1; sflags[2] = reg_val1[7]; reg_write = 1'b1; flag_write = 1'b1; end
+            `OP_SHR: begin datout = reg_val1 &gt;&gt; 1; sflags[2] = reg_val1[0]; reg_write = 1'b1; flag_write = 1'b1; end
+            `OP_JZ:  begin jmp_en = curr_sflags[0]; end
+            `OP_JNZ: begin jmp_en = !curr_sflags[0]; end
+            default: ;
+        endcase
+
+        if (flag_write) begin
+            sflags[0] = (datout == 8'h00);
+            sflags[1] = datout[7];
+        end
+    end
+end
+
+endmodule</code></pre>
+              </div>
+
+              <div class="dfp-section">
+                <div class="dfp-sec-head">
+                  <h3>05 // Architecture &amp; 7-State FSM</h3>
+                  <span class="dfp-ref">states[2:0]</span>
+                </div>
+                <p>
+                  Initially I wanted to implement a full RV32I, but that would’ve been too complex and more importantly slow for me to have implemented it to the letter of the law at the pace I was currently going at, so I generalized the architecture. I decided to implement it as a finite state machine with 7 states:
+                </p>
+
+                <ul class="fsm-list">
+                  <li class="fsm-item"><strong>0 · IDLE (3'd0)</strong>Do nothing</li>
+                  <li class="fsm-item"><strong>1 · FETCH_HI (3'd1)</strong>Fetch upper half of instruction</li>
+                  <li class="fsm-item"><strong>2 · FETCH_LO (3'd2)</strong>Fetch lower half of instruction</li>
+                  <li class="fsm-item"><strong>3 · FETCH_WAIT (3'd3)</strong>Wait for instruction half to become available</li>
+                  <li class="fsm-item"><strong>4 · EXECUTE (3'd4)</strong>Execute stored memory as instructions</li>
+                  <li class="fsm-item"><strong>5 · RETR_MRY (3'd5)</strong>Retrieve the memory from the RAM macro</li>
+                  <li class="fsm-item"><strong>6 · KILL (3'd6)</strong>Kill itself</li>
+                </ul>
+
+                <div class="dfp-sec-head" style="margin-top:8px;">
+                  <h3>GTKWave Simulation Render</h3>
+                  <span class="dfp-ref">486 us – 487 us</span>
+                </div>
+                <div class="media-frame">
+                  <img
+                    src="gtkwave.png"
+                    alt="GTKWave waveform render showing clk, spi signals, op[3:0], regdest[2:0], opt1[3:0], opt2[3:0], and gpio_out[7:0]"
+                    onerror="this.style.display='none'; document.getElementById('gtkwave-fallback').style.display='block';"
+                  />
+                  <svg id="gtkwave-fallback" style="display:none; width:100%; min-width:820px; height:auto;" viewBox="0 0 1000 255">
+                    <rect x="0" y="0" width="1000" height="255" fill="#000000" />
+                    <rect x="0" y="0" width="142" height="255" fill="#000000" stroke="#3b424c" stroke-width="1" />
+                    <g font-family="Ubuntu Mono, monospace" font-size="11" fill="#d0d7de" text-anchor="end">
+                      <text x="134" y="34">clk = 1</text>
+                      <text x="134" y="54">spi_sck = 0</text>
+                      <text x="134" y="74">spi_cs_n = 1</text>
+                      <text x="134" y="94">spi_miso = 0</text>
+                      <text x="134" y="114">spi_mosi = 0</text>
+                      <text x="134" y="136">op[3:0] = 0</text>
+                      <text x="134" y="158">regdest[2:0] = 000</text>
+                      <text x="134" y="180">opt1[3:0] = 0</text>
+                      <text x="134" y="202">opt2[3:0] = 0</text>
+                      <text x="134" y="224">gpio_uio_out[7:0] = 00</text>
+                      <text x="134" y="246">gpio_out[7:0] = 00</text>
+                    </g>
+                    <line x1="142" y1="18" x2="1000" y2="18" stroke="#444c56" stroke-width="1" />
+                    <text x="330" y="13" font-family="Ubuntu Mono, monospace" font-size="10.5" fill="#9da7b3">486 us</text>
+                    <text x="670" y="13" font-family="Ubuntu Mono, monospace" font-size="10.5" fill="#9da7b3">487 us</text>
+                    <line x1="168" y1="18" x2="168" y2="255" stroke="#d9534f" stroke-width="1" />
+                    <line x1="330" y1="18" x2="330" y2="255" stroke="#3b5bdb" stroke-width="1" />
+                    <line x1="670" y1="18" x2="670" y2="255" stroke="#3b5bdb" stroke-width="1" />
+                    <path id="gtkwave-clk-path" stroke="#00ff00" stroke-width="1.2" fill="none" />
+                    <line x1="142" y1="54" x2="1000" y2="54" stroke="#00ff00" stroke-width="1.2" />
+                    <polyline points="142,74 168,74 168,62 1000,62" stroke="#00ff00" stroke-width="1.2" fill="none" />
+                    <line x1="142" y1="94" x2="1000" y2="94" stroke="#00ff00" stroke-width="1.2" />
+                    <line x1="142" y1="114" x2="1000" y2="114" stroke="#00ff00" stroke-width="1.2" />
+                    <g id="gtkwave-buses"></g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="dfp-section accent">
+                <div class="dfp-sec-head">
+                  <h3>06 // GDS Layout Viewer</h3>
+                  <a class="ui-btn" href="https://asadpetwalker.github.io/DFPuter/" target="_blank" rel="noopener noreferrer">Open Viewer ↗</a>
+                </div>
+                <iframe
+                  class="gds-iframe"
+                  src="https://asadpetwalker.github.io/DFPuter/"
+                  title="DFPuter GDS Layout Viewer"
+                  loading="lazy"
+                ></iframe>
+              </div>
+
+              <div class="dfp-section">
+                <div class="dfp-sec-head">
+                  <h3>07 // FPGA Simulation</h3>
+                  <span class="dfp-ref">fpgas.online · tt_u_dfputer</span>
+                </div>
+                <p>
+                  Initially I had a great deal of trouble simulating it on an FPGA from fpgas.online, but I was able to properly simulate it afterwards, however.
+                </p>
+
+                <div class="dfp-grid-2">
+                  <div class="media-frame">
+                    <img
+                      src="fpga-program.png"
+                      alt="XOR + JUMP + ALU program loaded into SRAM on tt_u_dfputer"
+                      onerror="this.style.display='none'; document.getElementById('fpga-term-1').style.display='block';"
+                    />
+                    <pre id="fpga-term-1" class="terminal-shot" style="display:none;">=== XOR + JUMP + ALU PROGRAM IN SRAM (36 bytes) ===
+  0x00: 40 00   LDI R0, 0x00    ; acc = 0
+  0x02: 41 01   LDI R1, 0x01    ; const 1
+  0x04: 42 04   LDI R2, 0x04    ; loop counter = 4
+  0x06: 43 5A   LDI R3, 0x5A    ; mask = 0x5A
+  0x08: 50 02   ADD R0, R0, R2  ; acc += counter
+  0x0A: 70 03   XOR R0, R0, R3  ; acc ^= 0x5A
+  0x0C: F0 42   GWRITE R0       ; show acc on uo_out LEDs
+  0x0E: 62 21   SUB R2, R2, R1  ; counter -= 1 (sets Z=1 at 0)
+  0x10: E0 08   JNZ 0x08        ; loop back if counter != 0
+  0x12: D0 16   JZ  0x16        ; counter==0 (Z=1), skip trap
+  0x14: 40 EE   LDI R0, 0xEE    ; TRAP (skipped if JZ works!)
+  0x16: 44 0F   LDI R4, 0x0F    ; low-nibble mask
+  0x18: 90 04   AND R0, R0, R4  ; acc &amp;= 0x0F
+  0x1A: B0 00   SHL R0, R0      ; acc &lt;&lt;= 1
+  0x1C: 80 01   OR  R0, R0, R1  ; acc |= 1
+  0x1E: 50 03   ADD R0, R0, R3  ; acc += 0x5A
+  0x20: F0 42   GWRITE R0       ; output final result to LEDs
+  0x22: F0 00   KIL             ; halt CPU
+Using enabled design: FPGA:tt_u_dfputer
+ttboard.pins.pins: <span class="term-green">Setting mode to ASIC_RP_CONTROL</span>
+ttboard.demoboard: <span class="term-green">Changing reset to output mode</span></pre>
+                  </div>
+
+                  <div class="media-frame">
+                    <img
+                      src="fpga-output.png"
+                      alt="Uploading over SPI and running DFPuter at 10 Hz with expected uo_out = 0x5F (95)"
+                      onerror="this.style.display='none'; document.getElementById('fpga-term-2').style.display='block';"
+                    />
+                    <pre id="fpga-term-2" class="terminal-shot" style="display:none;">Uploading over SPI &amp; running CPU at 10 Hz...
+ttboard.demoboard: <span class="term-green">Clocking at 10Hz</span>
+&lt;PWM slice=0 channel=0 invert=0&gt;
+
+  Time  | LEDs (uo_out) | Hex  | Dec | What the CPU just executed
+--------+---------------+------+-----+-------------------------------
+   3.3s | 01011110      | 0x5E |  94 | Loop #1: (0x00 + 4) ^ 0x5A = 0x5E -&gt; JNZ loops
+   5.9s | 00111011      | 0x3B |  59 | Loop #2: (0x5E + 3) ^ 0x5A = 0x3B -&gt; JNZ loops
+   8.4s | 01100111      | 0x67 | 103 | Loop #3: (0x3B + 2) ^ 0x5A = 0x67 -&gt; JNZ loops
+  10.8s | 00110010      | 0x32 |  50 | Loop #4: (0x67 + 1) ^ 0x5A = 0x32 -&gt; R2=0 (Z=1), JZ skips trap
+  15.4s | 01011111      | 0x5F |  95 | Final:   (((0x32 &amp; 0x0F) &lt;&lt; 1) | 1) + 0x5A = 0x5F -&gt; KIL
+
+Done! Final uo_out = 0x5F (95), expected 0x5F (95)
+&gt;&gt;&gt;</pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dfp-section">
+                <div class="dfp-sec-head">
+                  <h3>08 // Conclusion &amp; Next Steps</h3>
+                  <span class="dfp-ref">RV32I + Accelerators</span>
+                </div>
+                <p>
+                  This was a fun and very challenging experience for me. It’s by far one of the widest scale projects I’ve ever worked on by hand, and definitely top 2 complexity.
+                </p>
+                <p>
+                  I think the next project I’d like to try would be to make a proper RV32I CPU, with either a CORDIC or a Matrix accelerator, since trigonometry and linear algebra are particularly fun to optimize. Perhaps after that graphics driver too.
+                </p>
+              </div>
+            </div>
+
+            <div class="kicad-title-block">
+              <div class="tb-row">
+                <div class="tb-cell">
+                  <span class="tb-k">Title</span>
+                  <span class="tb-v">DFPUTER</span>
+                </div>
+                <div class="tb-cell">
+                  <span class="tb-k">Sheet</span>
+                  <span class="tb-v">/Projects/DFPuter</span>
+                </div>
+              </div>
+              <div class="tb-row">
+                <div class="tb-cell">
+                  <span class="tb-k">File</span>
+                  <span class="tb-v">dfputer.sch</span>
+                </div>
+                <div class="tb-cell">
+                  <span class="tb-k">Size / Rev</span>
+                  <span class="tb-v">A4 · Rev 1.0</span>
+                </div>
+              </div>
+              <div class="tb-row">
+                <div class="tb-cell" style="grid-column: 1 / -1; border-right: none;">
+                  <span class="tb-k">Designer</span>
+                  <span class="tb-v">Asad Patwekar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
