@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — asadpetwalker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="contact">
+  <div class="app-shell">
+    <header class="top-bar">
+      <nav class="top-tabs" aria-label="Sheet Tabs">
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="index.html">Root</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="projects.html">Projects</a>
+        </div>
+        <div id="tab-wrap-verilog" class="top-tab-wrap hidden">
+          <a class="top-tab" href="dfputer.html">dfputer.sch</a>
+          <button id="btn-close-verilog" class="tab-close" type="button" title="Close tab">×</button>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="about.html">About Me</a>
+        </div>
+        <div class="top-tab-wrap active">
+          <a class="top-tab" href="contact.html">Contact</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="resume.html">Resume</a>
+        </div>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-theme" class="ui-btn" type="button" title="Toggle Dark / Light Schematic">◐</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="hierarchy-panel" aria-label="Schematic Hierarchy">
+        <div class="hierarchy-header">Schematic Hierarchy</div>
+        <div class="hierarchy-tree">
+          <a class="tree-item" href="index.html">
+            <span class="sheet-icon"></span> Root
+          </a>
+
+          <div class="tree-row tree-indent-1">
+            <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+            <a class="tree-item" href="projects.html">
+              <span class="sheet-icon"></span> ../Projects
+            </a>
+          </div>
+          <div id="projects-children" class="tree-children">
+            <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
+              <span class="sheet-icon"></span> ../DFPuter
+            </a>
+          </div>
+
+          <div class="tree-row tree-indent-1">
+            <span style="width:18px; flex-shrink:0;"></span>
+            <a class="tree-item" href="about.html">
+              <span class="sheet-icon"></span> ../About Me
+            </a>
+          </div>
+
+          <div class="tree-row tree-indent-1">
+            <span style="width:18px; flex-shrink:0;"></span>
+            <a class="tree-item active" href="contact.html">
+              <span class="sheet-icon"></span> ../Contact
+            </a>
+          </div>
+
+          <div class="tree-row tree-indent-1">
+            <span style="width:18px; flex-shrink:0;"></span>
+            <a class="tree-item" href="resume.html">
+              <span class="sheet-icon"></span> ../Resume
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="sheet-stage">
+        <div class="kicad-sheet">
+          <div class="frame-band-top"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <div class="frame-band-bottom"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+          <div class="frame-band-left"><span>A</span><span>B</span><span>C</span></div>
+          <div class="frame-band-right"><span>A</span><span>B</span><span>C</span></div>
+
+          <div class="kicad-sheet-inner">
+            <div class="subsheet-pad">
+              <div class="under-construction">
+                <span class="uc-tag">// Contact</span>
+                <h2>UNDER CONSTRUCTION</h2>
+              </div>
+            </div>
+
+            <div class="kicad-title-block">
+              <div class="tb-row">
+                <div class="tb-cell">
+                  <span class="tb-k">Title</span>
+                  <span class="tb-v">CONTACT</span>
+                </div>
+                <div class="tb-cell">
+                  <span class="tb-k">Sheet</span>
+                  <span class="tb-v">/Contact</span>
+                </div>
+              </div>
+              <div class="tb-row">
+                <div class="tb-cell">
+                  <span class="tb-k">File</span>
+                  <span class="tb-v">contact.sch</span>
+                </div>
+                <div class="tb-cell">
+                  <span class="tb-k">Size / Rev</span>
+                  <span class="tb-v">A4 · Rev 1.0</span>
+                </div>
+              </div>
+              <div class="tb-row">
+                <div class="tb-cell" style="grid-column: 1 / -1; border-right: none;">
+                  <span class="tb-k">Designer</span>
+                  <span class="tb-v">Asad Patwekar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
