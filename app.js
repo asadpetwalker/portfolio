@@ -855,7 +855,7 @@
     let projMods = DEFAULT_PROJ;
     let busX = 320;
     let busYTop = 80;
-    let busYBottom = 510;
+    let busYBottom = 470;
     const domRefs = {};
 
     const PROJ_OBSTACLES = [
@@ -887,8 +887,9 @@
     }
 
     function isBusValid(nx, nyTop) {
-      if (nx < 80 || nx > 1120 || nyTop < 60 || nyTop > 300) return false;
-      const bBottom = Math.max(nyTop + 40, ...projMods.map(m => m.y + m.h / 2 + 20));
+      const maxTop = Math.min(...projMods.map(m => m.y + m.h / 2 - 20));
+      if (nx < 80 || nx > 1120 || nyTop < 60 || nyTop > maxTop) return false;
+      const bBottom = Math.max(nyTop + 40, ...projMods.map(m => m.y + m.h / 2 - 20));
       for (const m of projMods) {
         const fp = getFootprint(m);
         if (rectIntersectsSegment(fp, nx, nyTop, nx, bBottom, 8)) return false;
@@ -897,12 +898,10 @@
     }
 
     function updateProjectsSvg() {
-      let maxBy = busYTop + 40;
+      let maxBy = busYTop + 20;
 
       for (const m of projMods) {
-        const py = m.y + m.h / 2;
-        const above = projMods.some(other => other.id !== m.id && (other.y + other.h / 2) < py);
-        const r = route45Wire(m, projMods, busX, busYTop, 620, PROJ_OBSTACLES, above);
+        const r = route45Wire(m, projMods, busX, busYTop, 620, PROJ_OBSTACLES, true);
         if (r.by > maxBy) maxBy = r.by;
 
         const el = domRefs[m.id];
