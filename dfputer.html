@@ -95,7 +95,6 @@
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>01 : Introduction</h3>
-              <span class="dfp-ref">Dufocklian Puter (DFPuter)</span>
             </div>
             <p>
               Dufocklian Puter, or DFPuter, is a 16 bit CPU with 16 bit wide instructions. Computers and how they work have always fascinated me, and as I progressed through my education, the knowledge gap closed, from breadboards to PCBs and now this.
@@ -112,7 +111,6 @@
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>02 : Specs</h3>
-                <span class="dfp-ref">U1_SPECS</span>
               </div>
               <p>
                 DFPuter features a QSPI Programmer and 2kb or 256 bytes of RAM. It is a 16 bit CPU with 16 bit wide instructions parsed 4 bits apiece.
@@ -125,7 +123,6 @@
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>03 : Instruction Word &amp; Flags</h3>
-                <span class="dfp-ref">4-bit Nibble Format</span>
               </div>
               <table class="bitfield-table" aria-label="16-bit Instruction Format">
                 <tr>
@@ -161,7 +158,6 @@
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>04 : Instruction Set Architecture (ISA)</h3>
-              <span class="dfp-ref">defines.vh + ControlUnit.v</span>
             </div>
 
             <table class="isa-table">
@@ -364,7 +360,6 @@ endmodule</code></pre>
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>05 : Architecture &amp; 7-State FSM</h3>
-              <span class="dfp-ref">states[2:0]</span>
             </div>
             <p>
               Initially I wanted to implement a full RV32I, but that would've been too complex and more importantly slow for me to have implemented it to the letter of the law at the pace I was currently going at, so I generalized the architecture. I decided to implement it as a finite state machine with 7 states:
@@ -382,7 +377,6 @@ endmodule</code></pre>
 
             <div class="dfp-sec-head" style="margin-top:6px;">
               <h3>GTKWave Simulation Render</h3>
-              <span class="dfp-ref">486 us - 487 us</span>
             </div>
             <div class="media-frame">
               <img
@@ -438,7 +432,6 @@ endmodule</code></pre>
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>07 : FPGA Simulation</h3>
-              <span class="dfp-ref">fpgas.online : tt_u_dfputer</span>
             </div>
             <p>
               Initially I had a great deal of trouble simulating it on an FPGA from fpgas.online, but I was able to properly simulate it afterwards, however.
@@ -502,7 +495,6 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>08 : Conclusion &amp; Next Steps</h3>
-              <span class="dfp-ref">RV32I + Accelerators</span>
             </div>
             <p>
               This was a fun and very challenging experience for me. It's by far one of the widest scale projects I've ever worked on by hand, and definitely top 2 complexity.
