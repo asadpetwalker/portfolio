@@ -1,51 +1,51 @@
 @font-face {
-  font-family: "Newstroke";
-  src: url("https://db.onlinewebfonts.com/t/e2394cb7d30696bdf001b6028851e91a.woff2") format("woff2"),
-       url("https://db.onlinewebfonts.com/t/e2394cb7d30696bdf001b6028851e91a.ttf") format("truetype");
+  font-family: "osifont";
+  src: url("https://cdn.jsdelivr.net/gh/hikikomori82/osifont@master/osifont.ttf") format("truetype");
   font-display: swap;
 }
 
 :root {
-  --bg-app: #14181f;
-  --bg-chrome: #1a2029;
-  --bg-sheet: #0e131a;
-  --grid-dot: rgba(155, 195, 255, 0.22);
+  --wdark-bg: rgb(40, 44, 52);
+  --wdark-sheet-bg: rgb(0, 0, 0);
+  --wdark-sheet: rgb(198, 120, 221);
+  --wdark-bus: rgb(97, 175, 239);
+  --wdark-wire: rgb(152, 195, 121);
+  --wdark-red: rgb(224, 108, 117);
+  --wdark-cyan: rgb(86, 182, 194);
+  --wdark-gold: rgb(229, 192, 123);
+  --wdark-grid: rgb(132, 132, 132);
+  --wdark-worksheet: rgb(127, 132, 142);
+  --wdark-body: rgb(84, 88, 98);
 
-  --ink: #e8eef5;
-  --ink-muted: #8b99ab;
-  --border-ui: #2c3543;
-  --frame-line: #7e8da1;
+  --chrome-bg: rgb(26, 29, 35);
+  --chrome-panel: rgb(31, 35, 42);
+  --border-dark: rgb(12, 14, 18);
+  --ink: rgb(225, 230, 238);
+  --ink-muted: rgb(146, 154, 168);
+  --shadow-box: 0 0 0 1px rgb(10, 12, 16), 0 6px 16px rgba(0, 0, 0, 0.72);
 
-  --kicad-sheet-border: #d9534f;
-  --kicad-sheet-fill: #1b222c;
-  --kicad-sheet-hover: #232c39;
-  --kicad-bus: #539bf5;
-  --kicad-wire: #3fb950;
-  --kicad-pin: #e3b341;
-  --kicad-ref: #56d4dd;
-
-  --font-kicad: "Newstroke", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --frame-gap: 18px;
+  --font-kicad: "osifont", "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body.theme-light {
-  --bg-app: #e7e5dc;
-  --bg-chrome: #f1efe7;
-  --bg-sheet: #f8f7f0;
-  --grid-dot: rgba(40, 70, 110, 0.22);
+  --wdark-bg: rgb(245, 244, 238);
+  --wdark-sheet-bg: rgb(255, 255, 212);
+  --wdark-sheet: rgb(132, 0, 0);
+  --wdark-bus: rgb(0, 0, 194);
+  --wdark-wire: rgb(0, 132, 0);
+  --wdark-red: rgb(160, 0, 0);
+  --wdark-cyan: rgb(0, 105, 105);
+  --wdark-gold: rgb(148, 102, 0);
+  --wdark-grid: rgb(110, 120, 135);
+  --wdark-worksheet: rgb(65, 72, 82);
+  --wdark-body: rgb(228, 226, 218);
 
-  --ink: #181a1c;
-  --ink-muted: #5a626b;
-  --border-ui: #bdbab0;
-  --frame-line: #3b424c;
-
-  --kicad-sheet-border: #840000;
-  --kicad-sheet-fill: #ffffc2;
-  --kicad-sheet-hover: #fff69e;
-  --kicad-bus: #0000c2;
-  --kicad-wire: #008400;
-  --kicad-pin: #b57b00;
-  --kicad-ref: #006b6b;
+  --chrome-bg: rgb(226, 224, 215);
+  --chrome-panel: rgb(235, 233, 225);
+  --border-dark: rgb(42, 46, 54);
+  --ink: rgb(24, 26, 30);
+  --ink-muted: rgb(86, 92, 102);
+  --shadow-box: 0 0 0 1px rgb(42, 46, 54), 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 * {
@@ -56,11 +56,11 @@ body.theme-light {
 
 html, body {
   min-height: 100%;
-  background: var(--bg-app);
+  background: var(--chrome-bg);
   color: var(--ink);
   font-family: var(--font-kicad);
   font-size: 15px;
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 .app-shell {
@@ -70,13 +70,13 @@ html, body {
 }
 
 .top-bar {
-  background: var(--bg-chrome);
-  border-bottom: 1.5px solid var(--border-ui);
+  background: var(--chrome-bg);
+  border-bottom: 2px solid var(--border-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
   display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  padding: 0 12px;
-  gap: 12px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 6px 12px 0 12px;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -85,16 +85,17 @@ html, body {
 .top-tabs {
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: 4px;
   overflow-x: auto;
-  padding-top: 6px;
 }
 
 .top-tab-wrap {
   display: flex;
   align-items: center;
-  border: 1px solid transparent;
+  border: 2px solid var(--border-dark);
   border-bottom: none;
+  background: var(--chrome-panel);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .top-tab-wrap.hidden {
@@ -102,9 +103,9 @@ html, body {
 }
 
 .top-tab-wrap.active {
-  background: var(--bg-app);
-  border-color: var(--border-ui);
-  box-shadow: inset 0 2px 0 var(--kicad-sheet-border);
+  background: var(--wdark-bg);
+  border-color: var(--border-dark);
+  box-shadow: inset 0 2.5px 0 var(--wdark-red), 0 -2px 6px rgba(0, 0, 0, 0.45);
 }
 
 .top-tab {
@@ -112,7 +113,7 @@ html, body {
   border: none;
   color: var(--ink-muted);
   font-family: var(--font-kicad);
-  font-size: 13.5px;
+  font-size: 14px;
   padding: 7px 14px;
   cursor: pointer;
   white-space: nowrap;
@@ -126,7 +127,7 @@ html, body {
 }
 
 .top-tab-wrap.active .top-tab {
-  color: var(--kicad-sheet-border);
+  color: var(--wdark-red);
 }
 
 .tab-close {
@@ -134,37 +135,14 @@ html, body {
   border: none;
   color: var(--ink-muted);
   font-family: var(--font-kicad);
-  font-size: 14px;
+  font-size: 15px;
   padding: 4px 10px 4px 2px;
   cursor: pointer;
   line-height: 1;
 }
 
 .tab-close:hover {
-  color: var(--kicad-sheet-border);
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 0;
-}
-
-.ui-btn {
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-ui);
-  color: var(--ink);
-  font-family: var(--font-kicad);
-  font-size: 12.5px;
-  padding: 4px 10px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.ui-btn:hover {
-  border-color: var(--kicad-bus);
+  color: var(--wdark-red);
 }
 
 .workspace {
@@ -176,18 +154,21 @@ html, body {
 .hierarchy-panel {
   width: 230px;
   flex-shrink: 0;
-  background: var(--bg-chrome);
-  border-right: 1.5px solid var(--border-ui);
+  background: var(--chrome-panel);
+  border-right: 2px solid var(--border-dark);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   user-select: none;
+  z-index: 20;
 }
 
 .hierarchy-header {
   padding: 9px 12px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ink-muted);
-  border-bottom: 1px solid var(--border-ui);
+  border-bottom: 2px solid var(--border-dark);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -196,7 +177,7 @@ html, body {
   padding: 8px 6px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .tree-row {
@@ -206,7 +187,7 @@ html, body {
 }
 
 .tree-toggle {
-  width: 18px;
+  width: 20px;
   height: 24px;
   background: transparent;
   border: none;
@@ -226,13 +207,13 @@ html, body {
 .tree-item {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   width: 100%;
   background: transparent;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   color: var(--ink);
   font-family: var(--font-kicad);
-  font-size: 13.5px;
+  font-size: 14px;
   text-align: left;
   padding: 5px 8px;
   cursor: pointer;
@@ -240,27 +221,29 @@ html, body {
 }
 
 .tree-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-dark);
 }
 
 .tree-item.active {
-  background: var(--bg-sheet);
-  border-color: var(--border-ui);
-  color: var(--kicad-sheet-border);
+  background: var(--wdark-bg);
+  border-color: var(--border-dark);
+  box-shadow: inset 3px 0 0 var(--wdark-sheet);
+  color: var(--wdark-sheet);
 }
 
 .tree-indent-1 {
-  padding-left: 10px;
+  padding-left: 8px;
 }
 
 .tree-indent-2 {
-  padding-left: 44px;
-  font-size: 13px;
+  padding-left: 42px;
+  font-size: 13.5px;
   color: var(--ink-muted);
 }
 
 .tree-indent-2.active {
-  color: var(--kicad-sheet-border);
+  color: var(--wdark-sheet);
 }
 
 .tree-children.collapsed {
@@ -269,159 +252,171 @@ html, body {
 
 .sheet-icon {
   display: inline-block;
-  width: 11px;
-  height: 8px;
-  border: 1.5px solid var(--kicad-sheet-border);
-  background: var(--kicad-sheet-fill);
+  width: 12px;
+  height: 9px;
+  border: 1.5px solid var(--wdark-sheet);
+  background: var(--wdark-sheet-bg);
   flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 10px 10px;
+  border-top: 2px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ui-btn {
+  background: var(--wdark-bg);
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+  font-family: var(--font-kicad);
+  font-size: 12.5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ui-btn:hover {
+  border-color: var(--wdark-bus);
+}
+
+.zoom-controls {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .sheet-stage {
   flex: 1;
-  padding: 10px;
+  background: var(--wdark-bg);
+  position: relative;
   display: flex;
   align-items: stretch;
   justify-content: stretch;
-  overflow: auto;
+  overflow: hidden;
 }
 
-.kicad-sheet {
+.sheet-stage.scroll-stage {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 22px;
+}
+
+.svg-viewport-wrap {
+  position: relative;
+  flex: 1;
   width: 100%;
-  flex: 1;
-  background-color: var(--bg-sheet);
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 20px 20px;
-  border: 1.5px solid var(--frame-line);
-  padding: var(--frame-gap);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-}
-
-.frame-band-top,
-.frame-band-bottom {
-  position: absolute;
-  left: var(--frame-gap);
-  right: var(--frame-gap);
-  height: var(--frame-gap);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  pointer-events: none;
-  user-select: none;
-}
-
-.frame-band-top { top: 0; }
-.frame-band-bottom { bottom: 0; }
-
-.frame-band-top > span,
-.frame-band-bottom > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10.5px;
-  color: var(--frame-line);
-  border-right: 1px solid var(--frame-line);
-}
-
-.frame-band-top > span:last-child,
-.frame-band-bottom > span:last-child {
-  border-right: none;
-}
-
-.frame-band-left,
-.frame-band-right {
-  position: absolute;
-  top: var(--frame-gap);
-  bottom: var(--frame-gap);
-  width: var(--frame-gap);
-  display: grid;
-  grid-template-rows: repeat(3, 1fr);
-  pointer-events: none;
-  user-select: none;
-}
-
-.frame-band-left { left: 0; }
-.frame-band-right { right: 0; }
-
-.frame-band-left > span,
-.frame-band-right > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10.5px;
-  color: var(--frame-line);
-  border-bottom: 1px solid var(--frame-line);
-}
-
-.frame-band-left > span:last-child,
-.frame-band-right > span:last-child {
-  border-bottom: none;
-}
-
-.kicad-sheet-inner {
-  border: 1.5px solid var(--frame-line);
-  position: relative;
-  flex: 1;
+  height: 100%;
   min-height: 540px;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-sheet);
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.root-canvas-wrap {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 500px;
   overflow: hidden;
   touch-action: none;
+  cursor: default;
 }
 
-.root-svg {
-  position: absolute;
-  inset: 0;
+.svg-viewport-wrap.panning {
+  cursor: grabbing;
+}
+
+.schematic-svg {
   width: 100%;
   height: 100%;
   display: block;
   user-select: none;
 }
 
+.svg-worksheet-line {
+  stroke: var(--wdark-worksheet);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.svg-worksheet-outer-shadow {
+  stroke: var(--border-dark);
+  stroke-width: 3.6;
+  fill: none;
+}
+
+.svg-worksheet-text {
+  font-family: var(--font-kicad);
+  font-size: 11px;
+  fill: var(--wdark-worksheet);
+}
+
+.svg-tb-label {
+  font-family: var(--font-kicad);
+  font-size: 9.5px;
+  fill: var(--ink-muted);
+}
+
+.svg-tb-value {
+  font-family: var(--font-kicad);
+  font-size: 11.5px;
+  fill: var(--ink);
+}
+
 .svg-text-owner {
   font-family: var(--font-kicad);
   font-size: 26px;
-  fill: var(--ink);
-  letter-spacing: 0.08em;
+  fill: var(--wdark-bus);
+  letter-spacing: 0.06em;
 }
 
 .svg-bus-line {
-  stroke: var(--kicad-bus);
+  stroke: var(--wdark-bus);
   stroke-width: 4.5;
   fill: none;
   stroke-linecap: butt;
 }
 
+.svg-bus-hit {
+  stroke: transparent;
+  stroke-width: 20;
+  fill: none;
+  cursor: grab;
+}
+
+.svg-bus-hit.dragging {
+  cursor: grabbing;
+}
+
 .svg-bus-label {
   font-family: var(--font-kicad);
   font-size: 13px;
-  fill: var(--kicad-bus);
+  fill: var(--wdark-bus);
   letter-spacing: 0.04em;
+  pointer-events: none;
 }
 
 .svg-module-wire {
-  stroke: var(--kicad-wire);
+  stroke: var(--wdark-wire);
   stroke-width: 2.2;
   fill: none;
   stroke-linejoin: round;
   stroke-linecap: butt;
 }
 
-.svg-pin-tri {
-  fill: var(--bg-sheet);
-  stroke: var(--kicad-pin);
-  stroke-width: 2;
+.svg-hier-pin {
+  fill: var(--wdark-sheet-bg);
+  stroke: var(--wdark-sheet);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.svg-pin-label {
+  font-family: var(--font-kicad);
+  font-size: 11.5px;
+  fill: var(--wdark-cyan);
   pointer-events: none;
 }
 
@@ -433,53 +428,61 @@ html, body {
   cursor: grabbing;
 }
 
+.submod-shadow-rect {
+  fill: none;
+  stroke: var(--border-dark);
+  stroke-width: 5;
+}
+
 .submod-rect {
-  fill: var(--kicad-sheet-fill);
-  stroke: var(--kicad-sheet-border);
-  stroke-width: 2;
+  fill: var(--wdark-sheet-bg);
+  stroke: var(--wdark-sheet);
+  stroke-width: 2.2;
 }
 
 .submodule-group:hover .submod-rect,
 .submodule-group.dragging .submod-rect {
-  fill: var(--kicad-sheet-hover);
-  stroke-width: 2.5;
+  stroke-width: 2.6;
 }
 
-.submod-title {
+.submod-sheet-name {
   font-family: var(--font-kicad);
-  font-size: 17px;
-  fill: var(--kicad-sheet-border);
-  letter-spacing: 0.03em;
+  font-size: 14px;
+  fill: var(--wdark-sheet);
+  pointer-events: none;
+}
+
+.submod-sheet-file {
+  font-family: var(--font-kicad);
+  font-size: 12.5px;
+  fill: var(--wdark-sheet);
   pointer-events: none;
 }
 
 .submod-under-ref {
   font-family: var(--font-kicad);
-  font-size: 13.5px;
-  fill: var(--kicad-ref);
+  font-size: 13px;
+  fill: var(--wdark-cyan);
   pointer-events: none;
 }
 
-.submod-under-desc {
-  font-family: var(--font-kicad);
-  font-size: 12.5px;
-  fill: var(--ink-muted);
-}
-
-.subsheet-pad {
-  padding: 20px 24px 130px 24px;
+.dfp-container {
+  width: 100%;
+  max-width: none;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  flex: 1;
+  padding-bottom: 36px;
 }
 
 .subsheet-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-ui);
-  padding-bottom: 10px;
+  border: 2px solid var(--wdark-red);
+  box-shadow: var(--shadow-box);
+  background: var(--wdark-sheet-bg);
+  padding: 12px 16px;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -487,47 +490,25 @@ html, body {
 .subsheet-banner h2 {
   font-size: 19px;
   font-weight: 400;
-  color: var(--kicad-sheet-border);
-  letter-spacing: 0.05em;
-}
-
-.timeline-svg-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.timeline-svg {
-  width: 100%;
-  min-width: 640px;
-  height: auto;
-  display: block;
-}
-
-.proj-node {
-  cursor: pointer;
-}
-
-.proj-node:hover .submod-rect {
-  fill: var(--kicad-sheet-hover);
-  stroke-width: 2.5;
+  color: var(--wdark-red);
+  letter-spacing: 0.04em;
 }
 
 .github-link-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--kicad-sheet-fill);
-  border: 1.5px solid var(--kicad-bus);
+  background: var(--wdark-bg);
+  border: 2px solid var(--wdark-bus);
+  box-shadow: var(--shadow-box);
   color: var(--ink);
   text-decoration: none;
   padding: 6px 12px;
   font-size: 13.5px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .github-link-btn:hover {
-  background: var(--kicad-sheet-hover);
-  border-color: var(--kicad-ref);
+  border-color: var(--wdark-cyan);
 }
 
 .github-icon {
@@ -544,16 +525,13 @@ html, body {
 }
 
 .dfp-section {
-  border: 1.5px solid var(--border-ui);
-  background: var(--kicad-sheet-fill);
+  border: 2px solid var(--wdark-red);
+  box-shadow: var(--shadow-box);
+  background: var(--chrome-panel);
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.dfp-section.accent {
-  border-color: var(--kicad-sheet-border);
+  gap: 12px;
 }
 
 .dfp-sec-head {
@@ -561,40 +539,30 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px dashed var(--border-ui);
+  border-bottom: 2px solid var(--border-dark);
   padding-bottom: 6px;
   flex-wrap: wrap;
 }
 
 .dfp-sec-head h3 {
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 400;
-  color: var(--kicad-sheet-border);
+  color: var(--wdark-red);
   letter-spacing: 0.04em;
 }
 
 .dfp-ref {
-  font-size: 12px;
-  color: var(--kicad-ref);
+  font-size: 12.5px;
+  color: var(--wdark-cyan);
 }
 
 .dfp-section p {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink);
 }
 
-.spec-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.spec-chip {
-  border: 1px solid var(--kicad-pin);
-  color: var(--kicad-pin);
-  padding: 3px 9px;
-  font-size: 12px;
-  background: rgba(227, 179, 65, 0.08);
+.dfp-section code {
+  color: var(--wdark-gold);
 }
 
 .bitfield-table {
@@ -604,81 +572,105 @@ html, body {
   text-align: center;
   font-size: 12.5px;
   margin: 4px 0;
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 .bitfield-table th {
   font-weight: 400;
-  font-size: 11px;
-  color: var(--ink-muted);
-  padding: 2px 4px;
+  font-size: 11.5px;
+  color: var(--wdark-gold);
+  background: var(--chrome-bg);
+  border: 1.5px solid var(--border-dark);
+  padding: 5px 4px;
 }
 
 .bitfield-table td {
-  border: 1.5px solid var(--kicad-bus);
-  background: var(--bg-sheet);
+  border: 1.5px solid var(--border-dark);
+  background: var(--wdark-sheet-bg);
   padding: 7px 4px;
   color: var(--ink);
 }
 
 .bitfield-table td.op-cell {
-  border-color: var(--kicad-sheet-border);
-  color: var(--kicad-sheet-border);
+  color: var(--wdark-red);
 }
 
 .isa-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 12.5px;
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  background: var(--wdark-bg);
 }
 
 .isa-table th,
 .isa-table td {
   text-align: left;
   padding: 6px 8px;
-  border-bottom: 1px dashed var(--border-ui);
+  border: 1.5px solid var(--border-dark);
   vertical-align: top;
+  word-wrap: break-word;
 }
 
 .isa-table th {
-  color: var(--kicad-ref);
+  background: var(--chrome-bg);
+  color: var(--wdark-cyan);
   font-weight: 400;
-  border-bottom: 1px solid var(--border-ui);
 }
 
+.isa-col-hex { width: 11%; }
+.isa-col-mnem { width: 16%; }
+.isa-col-args { width: 22%; }
+.isa-col-flags { width: 14%; }
+.isa-col-desc { width: 37%; }
+
 .isa-code {
-  color: var(--kicad-pin);
+  color: var(--wdark-gold);
   white-space: nowrap;
 }
 
 .isa-mnem {
-  color: var(--kicad-wire);
+  color: var(--wdark-wire);
   white-space: nowrap;
+}
+
+.isa-args {
+  color: var(--wdark-bus);
+}
+
+.isa-flags {
+  color: var(--wdark-sheet);
 }
 
 .fsm-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
 }
 
 .fsm-item {
-  border: 1px solid var(--border-ui);
-  background: var(--bg-sheet);
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  background: var(--wdark-bg);
   padding: 8px 10px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .fsm-item strong {
   font-weight: 400;
-  color: var(--kicad-wire);
+  color: var(--wdark-wire);
   display: block;
 }
 
 .rtl-code {
   display: none;
-  background: var(--bg-sheet);
-  border-left: 3px solid var(--kicad-wire);
+  background: var(--wdark-sheet-bg);
+  border: 2px solid var(--border-dark);
+  border-left: 4px solid var(--wdark-wire);
   padding: 12px;
   font-size: 12px;
   overflow-x: auto;
@@ -691,8 +683,9 @@ html, body {
 }
 
 .media-frame {
-  border: 1px solid var(--border-ui);
-  background: #05070a;
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+  background: #000000;
   padding: 8px;
   overflow-x: auto;
 }
@@ -704,12 +697,12 @@ html, body {
 }
 
 .terminal-shot {
-  font-family: "Ubuntu Mono", ui-monospace, monospace;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
   font-size: 12px;
   line-height: 1.38;
   color: #e6edf3;
   background: #000000;
-  padding: 12px 14px;
+  padding: 10px 12px;
   white-space: pre;
   overflow-x: auto;
 }
@@ -721,80 +714,10 @@ html, body {
 
 .gds-iframe {
   width: 100%;
-  height: 520px;
-  border: 1px solid var(--border-ui);
-  background: #0a0d12;
+  height: 500px;
+  border: 2px solid var(--border-dark);
+  background: #000000;
   display: block;
-}
-
-.under-construction {
-  margin: auto;
-  border: 1.5px solid var(--kicad-sheet-border);
-  background: var(--kicad-sheet-fill);
-  padding: 28px 42px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.under-construction .uc-tag {
-  color: var(--kicad-pin);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-}
-
-.under-construction h2 {
-  font-weight: 400;
-  font-size: 22px;
-  color: var(--kicad-sheet-border);
-  letter-spacing: 0.08em;
-}
-
-.kicad-title-block {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 340px;
-  max-width: 100%;
-  background: var(--bg-sheet);
-  border-top: 1.5px solid var(--frame-line);
-  border-left: 1.5px solid var(--frame-line);
-  font-size: 11px;
-  z-index: 15;
-  pointer-events: none;
-}
-
-.tb-row {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  border-bottom: 1px solid var(--frame-line);
-}
-
-.tb-row:last-child {
-  border-bottom: none;
-}
-
-.tb-cell {
-  padding: 3px 8px;
-  border-right: 1px solid var(--frame-line);
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.tb-cell:last-child {
-  border-right: none;
-}
-
-.tb-k {
-  font-size: 9.5px;
-  color: var(--ink-muted);
-}
-
-.tb-v {
-  font-size: 11.5px;
-  color: var(--ink);
 }
 
 @media (max-width: 900px) {
@@ -811,7 +734,7 @@ html, body {
   .hierarchy-panel {
     width: 100%;
     border-right: none;
-    border-bottom: 1.5px solid var(--border-ui);
+    border-bottom: 2px solid var(--border-dark);
   }
 
   .hierarchy-tree {
@@ -826,16 +749,5 @@ html, body {
 
   .tree-indent-1, .tree-indent-2 {
     padding-left: 10px;
-  }
-
-  .kicad-title-block {
-    position: static;
-    width: 100%;
-    border-left: none;
-    margin-top: 14px;
-  }
-
-  .subsheet-pad {
-    padding-bottom: 20px;
   }
 }
