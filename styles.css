@@ -1,0 +1,841 @@
+@font-face {
+  font-family: "Newstroke";
+  src: url("https://db.onlinewebfonts.com/t/e2394cb7d30696bdf001b6028851e91a.woff2") format("woff2"),
+       url("https://db.onlinewebfonts.com/t/e2394cb7d30696bdf001b6028851e91a.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg-app: #14181f;
+  --bg-chrome: #1a2029;
+  --bg-sheet: #0e131a;
+  --grid-dot: rgba(155, 195, 255, 0.22);
+
+  --ink: #e8eef5;
+  --ink-muted: #8b99ab;
+  --border-ui: #2c3543;
+  --frame-line: #7e8da1;
+
+  --kicad-sheet-border: #d9534f;
+  --kicad-sheet-fill: #1b222c;
+  --kicad-sheet-hover: #232c39;
+  --kicad-bus: #539bf5;
+  --kicad-wire: #3fb950;
+  --kicad-pin: #e3b341;
+  --kicad-ref: #56d4dd;
+
+  --font-kicad: "Newstroke", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --frame-gap: 18px;
+}
+
+body.theme-light {
+  --bg-app: #e7e5dc;
+  --bg-chrome: #f1efe7;
+  --bg-sheet: #f8f7f0;
+  --grid-dot: rgba(40, 70, 110, 0.22);
+
+  --ink: #181a1c;
+  --ink-muted: #5a626b;
+  --border-ui: #bdbab0;
+  --frame-line: #3b424c;
+
+  --kicad-sheet-border: #840000;
+  --kicad-sheet-fill: #ffffc2;
+  --kicad-sheet-hover: #fff69e;
+  --kicad-bus: #0000c2;
+  --kicad-wire: #008400;
+  --kicad-pin: #b57b00;
+  --kicad-ref: #006b6b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--bg-app);
+  color: var(--ink);
+  font-family: var(--font-kicad);
+  font-size: 15px;
+  line-height: 1.48;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  background: var(--bg-chrome);
+  border-bottom: 1.5px solid var(--border-ui);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.top-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-x: auto;
+  padding-top: 6px;
+}
+
+.top-tab-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.top-tab-wrap.hidden {
+  display: none;
+}
+
+.top-tab-wrap.active {
+  background: var(--bg-app);
+  border-color: var(--border-ui);
+  box-shadow: inset 0 2px 0 var(--kicad-sheet-border);
+}
+
+.top-tab {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: var(--font-kicad);
+  font-size: 13.5px;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.top-tab-wrap:hover .top-tab {
+  color: var(--ink);
+}
+
+.top-tab-wrap.active .top-tab {
+  color: var(--kicad-sheet-border);
+}
+
+.tab-close {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: var(--font-kicad);
+  font-size: 14px;
+  padding: 4px 10px 4px 2px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tab-close:hover {
+  color: var(--kicad-sheet-border);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.ui-btn {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-ui);
+  color: var(--ink);
+  font-family: var(--font-kicad);
+  font-size: 12.5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.ui-btn:hover {
+  border-color: var(--kicad-bus);
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: calc(100vh - 42px);
+}
+
+.hierarchy-panel {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--bg-chrome);
+  border-right: 1.5px solid var(--border-ui);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.hierarchy-header {
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hierarchy-tree {
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.tree-toggle {
+  width: 18px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: var(--font-kicad);
+  font-size: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tree-toggle:hover {
+  color: var(--ink);
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-family: var(--font-kicad);
+  font-size: 13.5px;
+  text-align: left;
+  padding: 5px 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tree-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tree-item.active {
+  background: var(--bg-sheet);
+  border-color: var(--border-ui);
+  color: var(--kicad-sheet-border);
+}
+
+.tree-indent-1 {
+  padding-left: 10px;
+}
+
+.tree-indent-2 {
+  padding-left: 44px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.tree-indent-2.active {
+  color: var(--kicad-sheet-border);
+}
+
+.tree-children.collapsed {
+  display: none;
+}
+
+.sheet-icon {
+  display: inline-block;
+  width: 11px;
+  height: 8px;
+  border: 1.5px solid var(--kicad-sheet-border);
+  background: var(--kicad-sheet-fill);
+  flex-shrink: 0;
+}
+
+.sheet-stage {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: auto;
+}
+
+.kicad-sheet {
+  width: 100%;
+  flex: 1;
+  background-color: var(--bg-sheet);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1.5px solid var(--frame-line);
+  padding: var(--frame-gap);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+
+.frame-band-top,
+.frame-band-bottom {
+  position: absolute;
+  left: var(--frame-gap);
+  right: var(--frame-gap);
+  height: var(--frame-gap);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+  user-select: none;
+}
+
+.frame-band-top { top: 0; }
+.frame-band-bottom { bottom: 0; }
+
+.frame-band-top > span,
+.frame-band-bottom > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  color: var(--frame-line);
+  border-right: 1px solid var(--frame-line);
+}
+
+.frame-band-top > span:last-child,
+.frame-band-bottom > span:last-child {
+  border-right: none;
+}
+
+.frame-band-left,
+.frame-band-right {
+  position: absolute;
+  top: var(--frame-gap);
+  bottom: var(--frame-gap);
+  width: var(--frame-gap);
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+  user-select: none;
+}
+
+.frame-band-left { left: 0; }
+.frame-band-right { right: 0; }
+
+.frame-band-left > span,
+.frame-band-right > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  color: var(--frame-line);
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.frame-band-left > span:last-child,
+.frame-band-right > span:last-child {
+  border-bottom: none;
+}
+
+.kicad-sheet-inner {
+  border: 1.5px solid var(--frame-line);
+  position: relative;
+  flex: 1;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-sheet);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.root-canvas-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 500px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.root-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+.svg-text-owner {
+  font-family: var(--font-kicad);
+  font-size: 26px;
+  fill: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.svg-bus-line {
+  stroke: var(--kicad-bus);
+  stroke-width: 4.5;
+  fill: none;
+  stroke-linecap: butt;
+}
+
+.svg-bus-label {
+  font-family: var(--font-kicad);
+  font-size: 13px;
+  fill: var(--kicad-bus);
+  letter-spacing: 0.04em;
+}
+
+.svg-module-wire {
+  stroke: var(--kicad-wire);
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+}
+
+.svg-pin-tri {
+  fill: var(--bg-sheet);
+  stroke: var(--kicad-pin);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.submodule-group {
+  cursor: grab;
+}
+
+.submodule-group.dragging {
+  cursor: grabbing;
+}
+
+.submod-rect {
+  fill: var(--kicad-sheet-fill);
+  stroke: var(--kicad-sheet-border);
+  stroke-width: 2;
+}
+
+.submodule-group:hover .submod-rect,
+.submodule-group.dragging .submod-rect {
+  fill: var(--kicad-sheet-hover);
+  stroke-width: 2.5;
+}
+
+.submod-title {
+  font-family: var(--font-kicad);
+  font-size: 17px;
+  fill: var(--kicad-sheet-border);
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.submod-under-ref {
+  font-family: var(--font-kicad);
+  font-size: 13.5px;
+  fill: var(--kicad-ref);
+  pointer-events: none;
+}
+
+.submod-under-desc {
+  font-family: var(--font-kicad);
+  font-size: 12.5px;
+  fill: var(--ink-muted);
+}
+
+.subsheet-pad {
+  padding: 20px 24px 130px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+.subsheet-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-ui);
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subsheet-banner h2 {
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--kicad-sheet-border);
+  letter-spacing: 0.05em;
+}
+
+.timeline-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.timeline-svg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+}
+
+.proj-node {
+  cursor: pointer;
+}
+
+.proj-node:hover .submod-rect {
+  fill: var(--kicad-sheet-hover);
+  stroke-width: 2.5;
+}
+
+.github-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--kicad-sheet-fill);
+  border: 1.5px solid var(--kicad-bus);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.github-link-btn:hover {
+  background: var(--kicad-sheet-hover);
+  border-color: var(--kicad-ref);
+}
+
+.github-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.dfp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dfp-section {
+  border: 1.5px solid var(--border-ui);
+  background: var(--kicad-sheet-fill);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dfp-section.accent {
+  border-color: var(--kicad-sheet-border);
+}
+
+.dfp-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed var(--border-ui);
+  padding-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.dfp-sec-head h3 {
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--kicad-sheet-border);
+  letter-spacing: 0.04em;
+}
+
+.dfp-ref {
+  font-size: 12px;
+  color: var(--kicad-ref);
+}
+
+.dfp-section p {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.spec-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spec-chip {
+  border: 1px solid var(--kicad-pin);
+  color: var(--kicad-pin);
+  padding: 3px 9px;
+  font-size: 12px;
+  background: rgba(227, 179, 65, 0.08);
+}
+
+.bitfield-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  font-size: 12.5px;
+  margin: 4px 0;
+}
+
+.bitfield-table th {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding: 2px 4px;
+}
+
+.bitfield-table td {
+  border: 1.5px solid var(--kicad-bus);
+  background: var(--bg-sheet);
+  padding: 7px 4px;
+  color: var(--ink);
+}
+
+.bitfield-table td.op-cell {
+  border-color: var(--kicad-sheet-border);
+  color: var(--kicad-sheet-border);
+}
+
+.isa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.isa-table th,
+.isa-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px dashed var(--border-ui);
+  vertical-align: top;
+}
+
+.isa-table th {
+  color: var(--kicad-ref);
+  font-weight: 400;
+  border-bottom: 1px solid var(--border-ui);
+}
+
+.isa-code {
+  color: var(--kicad-pin);
+  white-space: nowrap;
+}
+
+.isa-mnem {
+  color: var(--kicad-wire);
+  white-space: nowrap;
+}
+
+.fsm-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.fsm-item {
+  border: 1px solid var(--border-ui);
+  background: var(--bg-sheet);
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.fsm-item strong {
+  font-weight: 400;
+  color: var(--kicad-wire);
+  display: block;
+}
+
+.rtl-code {
+  display: none;
+  background: var(--bg-sheet);
+  border-left: 3px solid var(--kicad-wire);
+  padding: 12px;
+  font-size: 12px;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 420px;
+}
+
+.rtl-code.open {
+  display: block;
+}
+
+.media-frame {
+  border: 1px solid var(--border-ui);
+  background: #05070a;
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.terminal-shot {
+  font-family: "Ubuntu Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.38;
+  color: #e6edf3;
+  background: #000000;
+  padding: 12px 14px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.term-green {
+  color: #55ff55;
+  font-weight: 700;
+}
+
+.gds-iframe {
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border-ui);
+  background: #0a0d12;
+  display: block;
+}
+
+.under-construction {
+  margin: auto;
+  border: 1.5px solid var(--kicad-sheet-border);
+  background: var(--kicad-sheet-fill);
+  padding: 28px 42px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.under-construction .uc-tag {
+  color: var(--kicad-pin);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.under-construction h2 {
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--kicad-sheet-border);
+  letter-spacing: 0.08em;
+}
+
+.kicad-title-block {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 340px;
+  max-width: 100%;
+  background: var(--bg-sheet);
+  border-top: 1.5px solid var(--frame-line);
+  border-left: 1.5px solid var(--frame-line);
+  font-size: 11px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.tb-row {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  border-bottom: 1px solid var(--frame-line);
+}
+
+.tb-row:last-child {
+  border-bottom: none;
+}
+
+.tb-cell {
+  padding: 3px 8px;
+  border-right: 1px solid var(--frame-line);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tb-cell:last-child {
+  border-right: none;
+}
+
+.tb-k {
+  font-size: 9.5px;
+  color: var(--ink-muted);
+}
+
+.tb-v {
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .dfp-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    flex-direction: column;
+  }
+
+  .hierarchy-panel {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1.5px solid var(--border-ui);
+  }
+
+  .hierarchy-tree {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tree-row,
+  .tree-item {
+    width: auto;
+  }
+
+  .tree-indent-1, .tree-indent-2 {
+    padding-left: 10px;
+  }
+
+  .kicad-title-block {
+    position: static;
+    width: 100%;
+    border-left: none;
+    margin-top: 14px;
+  }
+
+  .subsheet-pad {
+    padding-bottom: 20px;
+  }
+}
