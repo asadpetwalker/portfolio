@@ -195,6 +195,13 @@
     layerEl.appendChild(coords);
 
     const tb = createSvgEl("g");
+    tb.appendChild(createSvgEl("line", { x1: 800, y1: 560, x2: 1160, y2: 560, class: "svg-worksheet-line" }));
+    tb.appendChild(createSvgEl("line", { x1: 800, y1: 560, x2: 800, y2: 640, class: "svg-worksheet-line" }));
+    for (const y of [580, 600, 620]) {
+      tb.appendChild(createSvgEl("line", { x1: 800, y1: y, x2: 1160, y2: y, class: "svg-worksheet-line" }));
+    }
+    tb.appendChild(createSvgEl("line", { x1: 1020, y1: 560, x2: 1020, y2: 640, class: "svg-worksheet-line" }));
+
     const addTbTxt = (x, y, text, cls) => {
       const el = createSvgEl("text", { x, y, class: cls });
       el.textContent = text;
