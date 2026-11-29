@@ -92,25 +92,27 @@
             </a>
           </div>
 
-          <div class="dfp-section">
-            <div class="dfp-sec-head">
-              <h3>01 : Introduction</h3>
-            </div>
-            <p>
-              Dufocklian Puter, or DFPuter, is a 16 bit CPU with 16 bit wide instructions. Computers and how they work have always fascinated me, and as I progressed through my education, the knowledge gap closed, from breadboards to PCBs and now this.
-            </p>
-            <p>
-              Initially, I didn't think I would be working on a full blown computer until late in undergrad, but it appears I've been proved wrong. Through HackClub ASIC, I had a reason to develop the DFPuter for my club, Stuy Computer Engineering Club (CEC).
-            </p>
-            <p>
-              I began working on this since the beginning of November, so I've had about a month to brush up on verilog syntax, fully cement my knowledge of logic and computer architecture, and implement it properly.
-            </p>
-          </div>
-
           <div class="dfp-grid-2">
             <div class="dfp-section">
               <div class="dfp-sec-head">
+                <h3>01 : Introduction</h3>
+                <span class="dfp-ref">Dufocklian Puter (DFPuter)</span>
+              </div>
+              <p>
+                Dufocklian Puter, or DFPuter, is a 16 bit CPU with 16 bit wide instructions. Computers and how they work have always fascinated me, and as I progressed through my education, the knowledge gap closed, from breadboards to PCBs and now this.
+              </p>
+              <p>
+                Initially, I didn't think I would be working on a full blown computer until late in undergrad, but it appears I've been proved wrong. Through HackClub ASIC, I had a reason to develop the DFPuter for my club, Stuy Computer Engineering Club (CEC).
+              </p>
+              <p>
+                I began working on this since the beginning of November, so I've had about a month to brush up on verilog syntax, fully cement my knowledge of logic and computer architecture, and implement it properly.
+              </p>
+            </div>
+
+            <div class="dfp-section">
+              <div class="dfp-sec-head">
                 <h3>02 : Specs</h3>
+                <span class="dfp-ref">U1_SPECS</span>
               </div>
               <p>
                 DFPuter features a QSPI Programmer and 2kb or 256 bytes of RAM. It is a 16 bit CPU with 16 bit wide instructions parsed 4 bits apiece.
@@ -119,10 +121,13 @@
                 Conditional Branching is managed by the <code>JZ</code> (Jump Zero) or <code>JNZ</code> (Jump Not Zero) opcodes, where it checks the zero flag (<code>curr_sflags[0]</code>) updated by the most immediately run opcode, and sets the program counter back to the next 8 bits (<code>{opt1, opt2}</code>).
               </p>
             </div>
+          </div>
 
+          <div class="dfp-grid-2">
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>03 : Instruction Word &amp; Flags</h3>
+                <span class="dfp-ref">4-bit Nibble Format</span>
               </div>
               <table class="bitfield-table" aria-label="16-bit Instruction Format">
                 <tr>
@@ -153,11 +158,32 @@
                 <tr><td class="isa-code">sflags[3]</td><td class="isa-mnem">V (Overflow)</td><td>Signed overflow on <code>ADD</code> / <code>SUB</code> / <code>CMP</code></td></tr>
               </table>
             </div>
+
+            <div class="dfp-section">
+              <div class="dfp-sec-head">
+                <h3>04 : Architecture &amp; 7-State FSM</h3>
+                <span class="dfp-ref">states[2:0]</span>
+              </div>
+              <p>
+                Initially I wanted to implement a full RV32I, but that would've been too complex and more importantly slow for me to have implemented it to the letter of the law at the pace I was currently going at, so I generalized the architecture. I decided to implement it as a finite state machine with 7 states:
+              </p>
+
+              <ul class="fsm-list">
+                <li class="fsm-item"><strong>0 : IDLE (3'd0)</strong>Do nothing</li>
+                <li class="fsm-item"><strong>1 : FETCH_HI (3'd1)</strong>Fetch upper half of instruction</li>
+                <li class="fsm-item"><strong>2 : FETCH_LO (3'd2)</strong>Fetch lower half of instruction</li>
+                <li class="fsm-item"><strong>3 : FETCH_WAIT (3'd3)</strong>Wait for instruction half to become available</li>
+                <li class="fsm-item"><strong>4 : EXECUTE (3'd4)</strong>Execute stored memory as instructions</li>
+                <li class="fsm-item"><strong>5 : RETR_MRY (3'd5)</strong>Retrieve the memory from the RAM macro</li>
+                <li class="fsm-item"><strong>6 : KILL (3'd6)</strong>Kill itself</li>
+              </ul>
+            </div>
           </div>
 
           <div class="dfp-section">
             <div class="dfp-sec-head">
-              <h3>04 : Instruction Set Architecture (ISA)</h3>
+              <h3>05 : Instruction Set Architecture (ISA)</h3>
+              <span class="dfp-ref">defines.vh + ControlUnit.v</span>
             </div>
 
             <table class="isa-table">
@@ -359,24 +385,8 @@ endmodule</code></pre>
 
           <div class="dfp-section">
             <div class="dfp-sec-head">
-              <h3>05 : Architecture &amp; 7-State FSM</h3>
-            </div>
-            <p>
-              Initially I wanted to implement a full RV32I, but that would've been too complex and more importantly slow for me to have implemented it to the letter of the law at the pace I was currently going at, so I generalized the architecture. I decided to implement it as a finite state machine with 7 states:
-            </p>
-
-            <ul class="fsm-list">
-              <li class="fsm-item"><strong>0 : IDLE (3'd0)</strong>Do nothing</li>
-              <li class="fsm-item"><strong>1 : FETCH_HI (3'd1)</strong>Fetch upper half of instruction</li>
-              <li class="fsm-item"><strong>2 : FETCH_LO (3'd2)</strong>Fetch lower half of instruction</li>
-              <li class="fsm-item"><strong>3 : FETCH_WAIT (3'd3)</strong>Wait for instruction half to become available</li>
-              <li class="fsm-item"><strong>4 : EXECUTE (3'd4)</strong>Execute stored memory as instructions</li>
-              <li class="fsm-item"><strong>5 : RETR_MRY (3'd5)</strong>Retrieve the memory from the RAM macro</li>
-              <li class="fsm-item"><strong>6 : KILL (3'd6)</strong>Kill itself</li>
-            </ul>
-
-            <div class="dfp-sec-head" style="margin-top:6px;">
-              <h3>GTKWave Simulation Render</h3>
+              <h3>06 : GTKWave Simulation Render</h3>
+              <span class="dfp-ref">486 us - 487 us</span>
             </div>
             <div class="media-frame">
               <img
@@ -387,7 +397,7 @@ endmodule</code></pre>
               <svg id="gtkwave-fallback" style="display:none; width:100%; min-width:820px; height:auto;" viewBox="0 0 1000 255">
                 <rect x="0" y="0" width="1000" height="255" fill="#000000" />
                 <rect x="0" y="0" width="142" height="255" fill="#000000" stroke="#3b424c" stroke-width="1" />
-                <g font-family="Share Tech Mono, monospace" font-size="11" fill="#d0d7de" text-anchor="end">
+                <g font-family="Iosevka, monospace" font-size="11" fill="#d0d7de" text-anchor="end">
                   <text x="134" y="34">clk = 1</text>
                   <text x="134" y="54">spi_sck = 0</text>
                   <text x="134" y="74">spi_cs_n = 1</text>
@@ -401,8 +411,8 @@ endmodule</code></pre>
                   <text x="134" y="246">gpio_out[7:0] = 00</text>
                 </g>
                 <line x1="142" y1="18" x2="1000" y2="18" stroke="#444c56" stroke-width="1" />
-                <text x="330" y="13" font-family="Share Tech Mono, monospace" font-size="10.5" fill="#9da7b3">486 us</text>
-                <text x="670" y="13" font-family="Share Tech Mono, monospace" font-size="10.5" fill="#9da7b3">487 us</text>
+                <text x="330" y="13" font-family="Iosevka, monospace" font-size="10.5" fill="#9da7b3">486 us</text>
+                <text x="670" y="13" font-family="Iosevka, monospace" font-size="10.5" fill="#9da7b3">487 us</text>
                 <line x1="168" y1="18" x2="168" y2="255" stroke="#d9534f" stroke-width="1" />
                 <line x1="330" y1="18" x2="330" y2="255" stroke="#3b5bdb" stroke-width="1" />
                 <line x1="670" y1="18" x2="670" y2="255" stroke="#3b5bdb" stroke-width="1" />
@@ -418,7 +428,7 @@ endmodule</code></pre>
 
           <div class="dfp-section">
             <div class="dfp-sec-head">
-              <h3>06 : GDS Layout Viewer</h3>
+              <h3>07 : GDS Layout Viewer</h3>
               <a class="ui-btn" href="https://asadpetwalker.github.io/DFPuter/" target="_blank" rel="noopener noreferrer">Open Viewer ↗</a>
             </div>
             <iframe
@@ -431,7 +441,8 @@ endmodule</code></pre>
 
           <div class="dfp-section">
             <div class="dfp-sec-head">
-              <h3>07 : FPGA Simulation</h3>
+              <h3>08 : FPGA Simulation</h3>
+              <span class="dfp-ref">fpgas.online : tt_u_dfputer</span>
             </div>
             <p>
               Initially I had a great deal of trouble simulating it on an FPGA from fpgas.online, but I was able to properly simulate it afterwards, however.
@@ -494,7 +505,8 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
 
           <div class="dfp-section">
             <div class="dfp-sec-head">
-              <h3>08 : Conclusion &amp; Next Steps</h3>
+              <h3>09 : Conclusion &amp; Next Steps</h3>
+              <span class="dfp-ref">RV32I + Accelerators</span>
             </div>
             <p>
               This was a fun and very challenging experience for me. It's by far one of the widest scale projects I've ever worked on by hand, and definitely top 2 complexity.

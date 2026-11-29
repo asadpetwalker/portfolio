@@ -195,44 +195,31 @@
     layerEl.appendChild(coords);
 
     const tb = createSvgEl("g");
-    tb.appendChild(createSvgEl("rect", {
-      x: 800, y: 540, width: 360, height: 100,
-      fill: "var(--wdark-sheet-bg)", stroke: "var(--border-dark)", "stroke-width": "3.5"
-    }));
-    tb.appendChild(createSvgEl("rect", { x: 800, y: 540, width: 360, height: 100, class: "svg-worksheet-line" }));
-    for (const y of [560, 580, 600, 620]) {
-      tb.appendChild(createSvgEl("line", { x1: 800, y1: y, x2: 1160, y2: y, class: "svg-worksheet-line" }));
-    }
-    tb.appendChild(createSvgEl("line", { x1: 1020, y1: 540, x2: 1020, y2: 640, class: "svg-worksheet-line" }));
-
     const addTbTxt = (x, y, text, cls) => {
       const el = createSvgEl("text", { x, y, class: cls });
       el.textContent = text;
       tb.appendChild(el);
     };
 
-    addTbTxt(806, 554, "File:", "svg-tb-label");
-    addTbTxt(840, 554, file, "svg-tb-value");
-    addTbTxt(1026, 554, "Size:", "svg-tb-label");
-    addTbTxt(1062, 554, "A4", "svg-tb-value");
+    addTbTxt(806, 574, "File:", "svg-tb-label");
+    addTbTxt(846, 574, file, "svg-tb-value");
+    addTbTxt(1026, 574, "Size:", "svg-tb-label");
+    addTbTxt(1062, 574, "A4", "svg-tb-value");
 
-    addTbTxt(806, 574, "Title:", "svg-tb-label");
-    addTbTxt(845, 574, title, "svg-tb-value");
-    addTbTxt(1026, 574, "Rev:", "svg-tb-label");
-    addTbTxt(1062, 574, "1.0", "svg-tb-value");
+    addTbTxt(806, 594, "Title:", "svg-tb-label");
+    addTbTxt(846, 594, title, "svg-tb-value");
+    addTbTxt(1026, 594, "Rev:", "svg-tb-label");
+    addTbTxt(1062, 594, "1.0", "svg-tb-value");
 
-    addTbTxt(806, 594, "Sheet:", "svg-tb-label");
-    addTbTxt(848, 594, sheet, "svg-tb-value");
-    addTbTxt(1026, 594, "Id:", "svg-tb-label");
-    addTbTxt(1056, 594, idStr, "svg-tb-value");
+    addTbTxt(806, 614, "Sheet:", "svg-tb-label");
+    addTbTxt(846, 614, sheet, "svg-tb-value");
+    addTbTxt(1026, 614, "Id:", "svg-tb-label");
+    addTbTxt(1062, 614, idStr, "svg-tb-value");
 
-    addTbTxt(806, 614, "Designer:", "svg-tb-label");
-    addTbTxt(866, 614, "Asad Patwekar", "svg-tb-value");
-    addTbTxt(1026, 614, "Date:", "svg-tb-label");
-    addTbTxt(1062, 614, "2026-11", "svg-tb-value");
-
-    addTbTxt(806, 634, "KiCad E.D.A. eeschema", "svg-tb-label");
-    addTbTxt(1026, 634, "Theme: wDark", "svg-tb-label");
+    addTbTxt(806, 634, "Designer:", "svg-tb-label");
+    addTbTxt(866, 634, "Asad Patwekar", "svg-tb-value");
+    addTbTxt(1026, 634, "Date:", "svg-tb-label");
+    addTbTxt(1062, 634, "2026-11", "svg-tb-value");
 
     layerEl.appendChild(tb);
   }
@@ -670,28 +657,28 @@
     const vp = initZoomAndPan(rootSvg, rootVp);
 
     const DEFAULT_MODULES = [
-      { id: "projects", href: "projects.html", ref: "U1", label: "Projects", file: "projects.sch", pinName: "BUS", x: 160, y: 140, w: 160, h: 100 },
-      { id: "about",    href: "about.html",    ref: "U2", label: "About Me", file: "about_me.sch", pinName: "BUS", x: 860, y: 120, w: 160, h: 100 },
-      { id: "contact",  href: "contact.html",  ref: "U3", label: "Contact",  file: "contact.sch",  pinName: "BUS", x: 180, y: 340, w: 160, h: 100 },
-      { id: "resume",   href: "resume.html",   ref: "U4", label: "Resume",   file: "resume.sch",   pinName: "BUS", x: 840, y: 320, w: 160, h: 100 }
+      { id: "projects", href: "projects.html", ref: "U1", label: "Projects", file: "projects.sch", pinName: "BUS", x: 160, y: 180, w: 160, h: 100 },
+      { id: "about",    href: "about.html",    ref: "U2", label: "About Me", file: "about_me.sch", pinName: "BUS", x: 860, y: 160, w: 160, h: 100 },
+      { id: "contact",  href: "contact.html",  ref: "U3", label: "Contact",  file: "contact.sch",  pinName: "BUS", x: 180, y: 380, w: 160, h: 100 },
+      { id: "resume",   href: "resume.html",   ref: "U4", label: "Resume",   file: "resume.sch",   pinName: "BUS", x: 840, y: 340, w: 160, h: 100 }
     ];
 
     let modules = DEFAULT_MODULES;
     try {
-      const savedPos = JSON.parse(sessionStorage.getItem("rootModulePositions_v3") || "null");
+      const savedPos = JSON.parse(sessionStorage.getItem("rootModulePositions_v4") || "null");
       if (savedPos) {
         modules = DEFAULT_MODULES.map(m => savedPos[m.id] ? { ...m, x: savedPos[m.id].x, y: savedPos[m.id].y } : m);
       }
     } catch (_) {}
 
     const BUS_X = 600;
-    const BUS_TOP_Y = 100;
-    let currentBusBottomY = 380;
+    const BUS_TOP_Y = 140;
+    let currentBusBottomY = 410;
     const domRefs = {};
 
     const ROOT_OBSTACLES = [
-      { x: 790, y: 530, w: 370, h: 110 },
-      { x: 110, y: 40,  w: 480, h: 55 }
+      { x: 790, y: 550, w: 370, h: 90 },
+      { x: 170, y: 80,  w: 420, h: 80 }
     ];
 
     function isPositionValid(mod, nx, ny) {
@@ -702,14 +689,14 @@
         return false;
       }
 
-      const titleBlock = { x: 800, y: 540, w: 360, h: 100 };
+      const titleBlock = { x: 800, y: 560, w: 360, h: 80 };
       if (rectsOverlap(ib, titleBlock, 0)) return false;
 
-      const headerZone = { x: 120, y: 40, w: 460, h: 60 };
+      const headerZone = { x: 170, y: 80, w: 420, h: 80 };
       if (rectsOverlap(ib, headerZone, 0)) return false;
 
-      if (rectIntersectsSegment(ib, 120, 80, 580, 80, 12)) return false;
-      if (rectIntersectsSegment(ib, 580, 80, BUS_X, BUS_TOP_Y, 12)) return false;
+      if (rectIntersectsSegment(ib, 180, 120, 580, 120, 12)) return false;
+      if (rectIntersectsSegment(ib, 580, 120, BUS_X, BUS_TOP_Y, 12)) return false;
       if (rectIntersectsSegment(ib, BUS_X, BUS_TOP_Y, BUS_X, currentBusBottomY, 12)) return false;
 
       for (const other of modules) {
@@ -738,7 +725,7 @@
         return otherPy < py - 10;
       });
 
-      return sameSideAbove || (oppAbove && py > 240);
+      return sameSideAbove || (oppAbove && py > 280);
     }
 
     function updateRootSvgPositions() {
@@ -754,13 +741,13 @@
       }
 
       currentBusBottomY = maxBusY;
-      mainBusEl.setAttribute("points", `120,80 580,80 ${BUS_X},${BUS_TOP_Y} ${BUS_X},${currentBusBottomY}`);
+      mainBusEl.setAttribute("points", `180,120 580,120 ${BUS_X},${BUS_TOP_Y} ${BUS_X},${currentBusBottomY}`);
     }
 
     function savePositions() {
       const map = {};
       for (const m of modules) map[m.id] = { x: m.x, y: m.y };
-      sessionStorage.setItem("rootModulePositions_v3", JSON.stringify(map));
+      sessionStorage.setItem("rootModulePositions_v4", JSON.stringify(map));
     }
 
     function attachDrag(nodeObj, mod) {
@@ -864,7 +851,7 @@
     const domRefs = {};
 
     const PROJ_OBSTACLES = [
-      { x: 790, y: 530, w: 370, h: 110 }
+      { x: 790, y: 550, w: 370, h: 90 }
     ];
 
     try {
@@ -882,7 +869,7 @@
       const ib = getInnerBoundsFootprint({ ...mod, x: nx, y: ny });
       const fp = getFootprint({ ...mod, x: nx, y: ny });
       if (ib.x < 40 || ib.x + ib.w > 1160 || ib.y < 40 || ib.y + ib.h > 640) return false;
-      const titleBlock = { x: 800, y: 540, w: 360, h: 100 };
+      const titleBlock = { x: 800, y: 560, w: 360, h: 80 };
       if (rectsOverlap(ib, titleBlock, 0)) return false;
       if (rectIntersectsSegment(ib, busX, busYTop, busX, busYBottom, 12)) return false;
       for (const other of projMods) {

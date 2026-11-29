@@ -369,6 +369,14 @@ html, body {
   letter-spacing: 0.06em;
 }
 
+.svg-portfolio-bus-label {
+  font-family: var(--font-kicad);
+  font-size: 26px;
+  fill: var(--wdark-cyan);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
 .svg-bus-line {
   stroke: var(--wdark-bus);
   stroke-width: 4.5;
