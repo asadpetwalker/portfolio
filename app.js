@@ -120,17 +120,16 @@
         const pts = `${x1},${yMid} ${x1 + 3},${yMid - h} ${x2 - 3},${yMid - h} ${x2},${yMid} ${x2 - 3},${yMid + h} ${x1 + 3},${yMid + h}`;
         poly.setAttribute("points", pts);
         poly.setAttribute("fill", "none");
-        poly.setAttribute("stroke", "#00ff00");
-        poly.setAttribute("stroke-width", "1.1");
+        poly.setAttribute("stroke", "var(--color-wire)");
+        poly.setAttribute("stroke-width", "1");
         busesG.appendChild(poly);
 
         if (label) {
           const txt = document.createElementNS(ns, "text");
           txt.setAttribute("x", x1 + 6);
           txt.setAttribute("y", yMid + 3.5);
-          txt.setAttribute("fill", "#ffffff");
-          txt.setAttribute("font-family", "Josefin Sans, sans-serif");
-          txt.setAttribute("font-size", "10");
+          txt.setAttribute("fill", "var(--color-text)");
+          txt.setAttribute("style", "font-family: var(--site-font); font-size: 10px;");
           txt.textContent = label;
           busesG.appendChild(txt);
         }
@@ -407,7 +406,7 @@
     return false;
   }
 
-  function route45Wire(m, allMods, busX, busTopY, busMaxY, obstacles, angleUp) {
+  function route45Wire(m, allMods, busX, busTopY, busMaxY, obstacles, angleUp, isBusEnd) {
     const STEP = 10;
     const MIN_X = 50;
     const MAX_X = 1150;
@@ -530,7 +529,8 @@
       const gx = cell % COLS;
       const gy = (cell - gx) / COLS;
 
-      if (gx === busGX && gy >= busMinGY && gy <= busMaxGY && (curDir & 1) === 1) {
+      const validGoalDir = isBusEnd ? (curDir === 0 || curDir === 4 || (curDir & 1) === 1) : (curDir & 1) === 1;
+      if (gx === busGX && gy >= busMinGY && gy <= busMaxGY && validGoalDir) {
         goalState = curState;
         bestGoalCost = gScore[curState];
         break;
@@ -547,7 +547,10 @@
         if (ngx < 0 || ngx >= COLS || ngy < 0 || ngy >= ROWS) continue;
         const isGoal = ngx === busGX && ngy >= busMinGY && ngy <= busMaxGY;
         if (ngx === busGX && !isGoal) continue;
-        if (isGoal && (nd & 1) === 0) continue;
+        if (isGoal) {
+          const okDir = isBusEnd ? (nd === 0 || nd === 4 || (nd & 1) === 1) : (nd & 1) === 1;
+          if (!okDir) continue;
+        }
         if (blocked[ngy * COLS + ngx]) continue;
 
         if (ddx !== 0 && ddy !== 0) {
@@ -556,7 +559,7 @@
 
         let stepCost = (nd & 1) === 1 ? 14 : 10;
         if (turn !== 0) stepCost += 6;
-        if (isGoal) {
+        if (isGoal && !isBusEnd) {
           const wentUp = ngy < startGY;
           if (wentUp !== angleUp) stepCost += 2;
         }
@@ -606,6 +609,16 @@
         py,
         by: busPt[1],
         pointsStr: simp.map(p => `${p[0]},${p[1]}`).join(" ")
+      };
+    }
+
+    if (isBusEnd) {
+      return {
+        isLeft,
+        px,
+        py,
+        by: py,
+        pointsStr: `${px},${py} ${busX},${py}`
       };
     }
 
@@ -708,7 +721,7 @@
 
     const BUS_X = 600;
     const BUS_TOP_Y = 140;
-    let currentBusBottomY = 410;
+    let currentBusBottomY = 430;
     const domRefs = {};
 
     const ROOT_OBSTACLES = [
@@ -765,9 +778,16 @@
 
     function updateRootSvgPositions() {
       let maxBusY = BUS_TOP_Y;
+      let lowestMod = modules[0];
+      for (const m of modules) {
+        if (m.y + m.h / 2 > lowestMod.y + lowestMod.h / 2) {
+          lowestMod = m;
+        }
+      }
 
       for (const m of modules) {
-        const r = route45Wire(m, modules, BUS_X, BUS_TOP_Y, 620, ROOT_OBSTACLES, shouldAngleUp(m));
+        const isBusEnd = m.id === lowestMod.id;
+        const r = route45Wire(m, modules, BUS_X, BUS_TOP_Y, 620, ROOT_OBSTACLES, shouldAngleUp(m), isBusEnd);
         if (r.by > maxBusY) maxBusY = r.by;
 
         const el = domRefs[m.id];
@@ -929,7 +949,7 @@
       let maxBy = busYTop + 20;
 
       for (const m of projMods) {
-        const r = route45Wire(m, projMods, busX, busYTop, 620, PROJ_OBSTACLES, true);
+        const r = route45Wire(m, projMods, busX, busYTop, 620, PROJ_OBSTACLES, true, false);
         if (r.by > maxBy) maxBy = r.by;
 
         const el = domRefs[m.id];
