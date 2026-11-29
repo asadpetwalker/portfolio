@@ -42,6 +42,24 @@
     });
   }
 
+  const btnToggleRoot = document.getElementById("btn-toggle-root");
+  const rootChildren = document.getElementById("root-children");
+  if (btnToggleRoot && rootChildren) {
+    if (sessionStorage.getItem("rootCollapsed") === "1") {
+      rootChildren.classList.add("collapsed");
+      btnToggleRoot.textContent = "▸";
+      btnToggleRoot.setAttribute("aria-expanded", "false");
+    }
+
+    btnToggleRoot.addEventListener("click", e => {
+      e.stopPropagation();
+      const collapsed = rootChildren.classList.toggle("collapsed");
+      sessionStorage.setItem("rootCollapsed", collapsed ? "1" : "0");
+      btnToggleRoot.textContent = collapsed ? "▸" : "▾";
+      btnToggleRoot.setAttribute("aria-expanded", String(!collapsed));
+    });
+  }
+
   const btnToggleProjects = document.getElementById("btn-toggle-projects");
   const projectsChildren = document.getElementById("projects-children");
   if (btnToggleProjects && projectsChildren) {

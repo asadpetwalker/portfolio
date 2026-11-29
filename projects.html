@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects - asadpetwalker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="projects">
@@ -40,37 +37,42 @@
         <div>
           <div class="hierarchy-header">Schematic Hierarchy</div>
           <div class="hierarchy-tree">
-            <a class="tree-item" href="index.html">
-              <span class="sheet-icon"></span> Root
-            </a>
-            <div class="tree-row tree-indent-1">
-              <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
-              <a class="tree-item active" href="projects.html">
-                <span class="sheet-icon"></span> ../Projects
+            <div class="tree-row">
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+              <a class="tree-item" href="index.html">
+                <span class="sheet-icon"></span> Root
               </a>
             </div>
-            <div id="projects-children" class="tree-children">
-              <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
-                <span class="sheet-icon"></span> ../DFPuter
-              </a>
-            </div>
-            <div class="tree-row tree-indent-1">
-              <span style="width:20px; flex-shrink:0;"></span>
-              <a class="tree-item" href="about.html">
-                <span class="sheet-icon"></span> ../About Me
-              </a>
-            </div>
-            <div class="tree-row tree-indent-1">
-              <span style="width:20px; flex-shrink:0;"></span>
-              <a class="tree-item" href="contact.html">
-                <span class="sheet-icon"></span> ../Contact
-              </a>
-            </div>
-            <div class="tree-row tree-indent-1">
-              <span style="width:20px; flex-shrink:0;"></span>
-              <a class="tree-item" href="resume.html">
-                <span class="sheet-icon"></span> ../Resume
-              </a>
+            <div id="root-children" class="tree-children">
+              <div class="tree-row tree-indent-1">
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+                <a class="tree-item active" href="projects.html">
+                  <span class="sheet-icon"></span> ../Projects
+                </a>
+              </div>
+              <div id="projects-children" class="tree-children">
+                <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
+                  <span class="sheet-icon"></span> ../DFPuter
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="about.html">
+                  <span class="sheet-icon"></span> ../About Me
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="contact.html">
+                  <span class="sheet-icon"></span> ../Contact
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="resume.html">
+                  <span class="sheet-icon"></span> ../Resume
+                </a>
+              </div>
             </div>
           </div>
         </div>

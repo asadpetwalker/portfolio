@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DFPuter - asadpetwalker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="dfputer">
@@ -40,37 +37,42 @@
         <div>
           <div class="hierarchy-header">Schematic Hierarchy</div>
           <div class="hierarchy-tree">
-            <a class="tree-item" href="index.html">
-              <span class="sheet-icon"></span> Root
-            </a>
-            <div class="tree-row tree-indent-1">
-              <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
-              <a class="tree-item" href="projects.html">
-                <span class="sheet-icon"></span> ../Projects
+            <div class="tree-row">
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+              <a class="tree-item" href="index.html">
+                <span class="sheet-icon"></span> Root
               </a>
             </div>
-            <div id="projects-children" class="tree-children">
-              <a class="tree-item tree-indent-2 active" href="dfputer.html" data-open-dfputer>
-                <span class="sheet-icon"></span> ../DFPuter
-              </a>
-            </div>
-            <div class="tree-row tree-indent-1">
-              <span style="width:20px; flex-shrink:0;"></span>
-              <a class="tree-item" href="about.html">
-                <span class="sheet-icon"></span> ../About Me
-              </a>
-            </div>
-            <div class="tree-row tree-indent-1">
-              <span style="width:20px; flex-shrink:0;"></span>
-              <a class="tree-item" href="contact.html">
-                <span class="sheet-icon"></span> ../Contact
-              </a>
-            </div>
-            <div class="tree-row tree-indent-1">
-              <span style="width:20px; flex-shrink:0;"></span>
-              <a class="tree-item" href="resume.html">
-                <span class="sheet-icon"></span> ../Resume
-              </a>
+            <div id="root-children" class="tree-children">
+              <div class="tree-row tree-indent-1">
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+                <a class="tree-item" href="projects.html">
+                  <span class="sheet-icon"></span> ../Projects
+                </a>
+              </div>
+              <div id="projects-children" class="tree-children">
+                <a class="tree-item tree-indent-2 active" href="dfputer.html" data-open-dfputer>
+                  <span class="sheet-icon"></span> ../DFPuter
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="about.html">
+                  <span class="sheet-icon"></span> ../About Me
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="contact.html">
+                  <span class="sheet-icon"></span> ../Contact
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="resume.html">
+                  <span class="sheet-icon"></span> ../Resume
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -96,7 +98,6 @@
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>01 : Introduction</h3>
-                <span class="dfp-ref">Dufocklian Puter (DFPuter)</span>
               </div>
               <p>
                 Dufocklian Puter, or DFPuter, is a 16 bit CPU with 16 bit wide instructions. Computers and how they work have always fascinated me, and as I progressed through my education, the knowledge gap closed, from breadboards to PCBs and now this.
@@ -112,7 +113,6 @@
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>02 : Specs</h3>
-                <span class="dfp-ref">U1_SPECS</span>
               </div>
               <p>
                 DFPuter features a QSPI Programmer and 2kb or 256 bytes of RAM. It is a 16 bit CPU with 16 bit wide instructions parsed 4 bits apiece.
@@ -127,7 +127,6 @@
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>03 : Instruction Word &amp; Flags</h3>
-                <span class="dfp-ref">4-bit Nibble Format</span>
               </div>
               <table class="bitfield-table" aria-label="16-bit Instruction Format">
                 <tr>
@@ -162,7 +161,6 @@
             <div class="dfp-section">
               <div class="dfp-sec-head">
                 <h3>04 : Architecture &amp; 7-State FSM</h3>
-                <span class="dfp-ref">states[2:0]</span>
               </div>
               <p>
                 Initially I wanted to implement a full RV32I, but that would've been too complex and more importantly slow for me to have implemented it to the letter of the law at the pace I was currently going at, so I generalized the architecture. I decided to implement it as a finite state machine with 7 states:
@@ -183,7 +181,6 @@
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>05 : Instruction Set Architecture (ISA)</h3>
-              <span class="dfp-ref">defines.vh + ControlUnit.v</span>
             </div>
 
             <table class="isa-table">
@@ -386,7 +383,6 @@ endmodule</code></pre>
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>06 : GTKWave Simulation Render</h3>
-              <span class="dfp-ref">486 us - 487 us</span>
             </div>
             <div class="media-frame">
               <img
@@ -442,7 +438,6 @@ endmodule</code></pre>
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>08 : FPGA Simulation</h3>
-              <span class="dfp-ref">fpgas.online : tt_u_dfputer</span>
             </div>
             <p>
               Initially I had a great deal of trouble simulating it on an FPGA from fpgas.online, but I was able to properly simulate it afterwards, however.
@@ -506,7 +501,6 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>09 : Conclusion &amp; Next Steps</h3>
-              <span class="dfp-ref">RV32I + Accelerators</span>
             </div>
             <p>
               This was a fun and very challenging experience for me. It's by far one of the widest scale projects I've ever worked on by hand, and definitely top 2 complexity.
@@ -515,6 +509,126 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
               I think the next project I'd like to try would be to make a proper RV32I CPU, with either a CORDIC or a Matrix accelerator, since trigonometry and linear algebra are particularly fun to optimize. Perhaps after that graphics driver too.
             </p>
           </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+```
+
+**`index.html`**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>asadpetwalker - Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="root">
+  <div class="app-shell">
+    <header class="top-bar">
+      <nav class="top-tabs" aria-label="Sheet Tabs">
+        <div class="top-tab-wrap active">
+          <a class="top-tab" href="index.html">Root</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="projects.html">Projects</a>
+        </div>
+        <div id="tab-wrap-verilog" class="top-tab-wrap hidden">
+          <a class="top-tab" href="dfputer.html">dfputer.sch</a>
+          <button id="btn-close-verilog" class="tab-close" type="button" title="Close tab">×</button>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="about.html">About Me</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="contact.html">Contact</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="resume.html">Resume</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <aside class="hierarchy-panel" aria-label="Schematic Hierarchy">
+        <div>
+          <div class="hierarchy-header">Schematic Hierarchy</div>
+          <div class="hierarchy-tree">
+            <div class="tree-row">
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+              <a class="tree-item active" href="index.html">
+                <span class="sheet-icon"></span> Root
+              </a>
+            </div>
+            <div id="root-children" class="tree-children">
+              <div class="tree-row tree-indent-1">
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+                <a class="tree-item" href="projects.html">
+                  <span class="sheet-icon"></span> ../Projects
+                </a>
+              </div>
+              <div id="projects-children" class="tree-children">
+                <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
+                  <span class="sheet-icon"></span> ../DFPuter
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="about.html">
+                  <span class="sheet-icon"></span> ../About Me
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="contact.html">
+                  <span class="sheet-icon"></span> ../Contact
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="resume.html">
+                  <span class="sheet-icon"></span> ../Resume
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="btn-theme" class="ui-btn" type="button" title="Toggle Dark / Light Schematic">◐ Theme</button>
+        </div>
+      </aside>
+
+      <main class="sheet-stage">
+        <div class="svg-viewport-wrap">
+          <div class="zoom-controls">
+            <button id="btn-zoom-out" class="ui-btn" type="button" title="Zoom Out">-</button>
+            <button id="btn-zoom-reset" class="ui-btn" type="button" title="Reset Zoom">100%</button>
+            <button id="btn-zoom-in" class="ui-btn" type="button" title="Zoom In">+</button>
+          </div>
+
+          <svg id="root-svg" class="schematic-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet"
+               data-title="PORTFOLIO" data-sheet="/" data-file="root.sch" data-id="1/1">
+            <defs>
+              <pattern id="kicad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="0" cy="0" r="1.15" fill="var(--wdark-grid)" />
+              </pattern>
+            </defs>
+            <g id="svg-viewport">
+              <g id="worksheet-layer"></g>
+              <text x="180" y="108" class="svg-text-owner">asadpetwalker</text>
+              <polyline id="main-bus" class="svg-bus-line" points="180,120 580,120 600,140 600,410" />
+              <text x="180" y="150" class="svg-portfolio-bus-label">PORTFOLIO_BUS[3:0]</text>
+              <g id="wires-layer"></g>
+              <g id="modules-layer"></g>
+            </g>
+          </svg>
         </div>
       </main>
     </div>
