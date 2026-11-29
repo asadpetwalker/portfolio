@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume - asadpetwalker</title>
+  <meta name="description" content="Resume for Asad Patwekar (asadpetwalker)." />
+  <meta property="og:title" content="Resume | Asad Patwekar" />
+  <meta property="og:description" content="Resume for Asad Patwekar (asadpetwalker)." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23282c34'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23c678dd' stroke-width='1.5'/%3E%3Cline x1='8' y1='2' x2='8' y2='14' stroke='%2361afef' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>Resume | Asad Patwekar</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="resume">
@@ -18,7 +23,7 @@
         </div>
         <div id="tab-wrap-verilog" class="top-tab-wrap hidden">
           <a class="top-tab" href="dfputer.html">dfputer.sch</a>
-          <button id="btn-close-verilog" class="tab-close" type="button" title="Close tab">×</button>
+          <button id="btn-close-verilog" class="tab-close" type="button" aria-label="Close dfputer tab">x</button>
         </div>
         <div class="top-tab-wrap">
           <a class="top-tab" href="about.html">About Me</a>
@@ -38,14 +43,18 @@
           <div class="hierarchy-header">Schematic Hierarchy</div>
           <div class="hierarchy-tree">
             <div class="tree-row">
-              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Root children">
+                <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+              </button>
               <a class="tree-item" href="index.html">
                 <span class="sheet-icon"></span> Root
               </a>
             </div>
             <div id="root-children" class="tree-children">
               <div class="tree-row tree-indent-1">
-                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Projects children">
+                  <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+                </button>
                 <a class="tree-item" href="projects.html">
                   <span class="sheet-icon"></span> ../Projects
                 </a>
@@ -78,16 +87,19 @@
         </div>
 
         <div class="sidebar-footer">
-          <button id="btn-theme" class="ui-btn" type="button" title="Toggle Dark / Light Schematic">◐ Theme</button>
+          <button id="btn-theme" class="ui-btn" type="button">
+            <svg class="btn-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" /><path d="M8 3v10" /></svg>
+            <span id="theme-label">Theme: Dark</span>
+          </button>
         </div>
       </aside>
 
       <main class="sheet-stage">
         <div class="svg-viewport-wrap">
           <div class="zoom-controls">
-            <button id="btn-zoom-out" class="ui-btn" type="button" title="Zoom Out">-</button>
-            <button id="btn-zoom-reset" class="ui-btn" type="button" title="Reset Zoom">100%</button>
-            <button id="btn-zoom-in" class="ui-btn" type="button" title="Zoom In">+</button>
+            <button id="btn-zoom-out" class="ui-btn" type="button" aria-label="Zoom Out">-</button>
+            <button id="btn-zoom-reset" class="ui-btn" type="button">100%</button>
+            <button id="btn-zoom-in" class="ui-btn" type="button" aria-label="Zoom In">+</button>
           </div>
 
           <svg id="static-svg" class="schematic-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet"
@@ -99,7 +111,6 @@
             </defs>
             <g id="svg-viewport">
               <g id="worksheet-layer"></g>
-              <rect x="440" y="260" width="320" height="120" class="submod-shadow-rect" />
               <rect x="440" y="260" width="320" height="120" class="submod-rect" />
               <text x="600" y="306" text-anchor="middle" class="submod-under-ref">// Resume</text>
               <text x="600" y="338" text-anchor="middle" class="submod-sheet-name" style="font-size:20px;">UNDER CONSTRUCTION</text>

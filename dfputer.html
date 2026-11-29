@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DFPuter - asadpetwalker</title>
+  <meta name="description" content="DFPuter: a 16-bit Verilog CPU with QSPI programmer, 7-state FSM, GDS layout, and FPGA verification by Asad Patwekar." />
+  <meta property="og:title" content="DFPuter 16-bit Verilog CPU | Asad Patwekar" />
+  <meta property="og:description" content="Architecture writeup, ISA reference, GTKWave simulation, GDS layout viewer, and FPGA test results for DFPuter." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23282c34'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23c678dd' stroke-width='1.5'/%3E%3Cline x1='8' y1='2' x2='8' y2='14' stroke='%2361afef' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>DFPuter | Asad Patwekar</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="dfputer">
@@ -18,7 +23,7 @@
         </div>
         <div id="tab-wrap-verilog" class="top-tab-wrap active">
           <a class="top-tab" href="dfputer.html">dfputer.sch</a>
-          <button id="btn-close-verilog" class="tab-close" type="button" title="Close tab">×</button>
+          <button id="btn-close-verilog" class="tab-close" type="button" aria-label="Close dfputer tab">x</button>
         </div>
         <div class="top-tab-wrap">
           <a class="top-tab" href="about.html">About Me</a>
@@ -38,14 +43,18 @@
           <div class="hierarchy-header">Schematic Hierarchy</div>
           <div class="hierarchy-tree">
             <div class="tree-row">
-              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Root children">
+                <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+              </button>
               <a class="tree-item" href="index.html">
                 <span class="sheet-icon"></span> Root
               </a>
             </div>
             <div id="root-children" class="tree-children">
               <div class="tree-row tree-indent-1">
-                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Projects children">
+                  <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+                </button>
                 <a class="tree-item" href="projects.html">
                   <span class="sheet-icon"></span> ../Projects
                 </a>
@@ -78,7 +87,10 @@
         </div>
 
         <div class="sidebar-footer">
-          <button id="btn-theme" class="ui-btn" type="button" title="Toggle Dark / Light Schematic">◐ Theme</button>
+          <button id="btn-theme" class="ui-btn" type="button">
+            <svg class="btn-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" /><path d="M8 3v10" /></svg>
+            <span id="theme-label">Theme: Dark</span>
+          </button>
         </div>
       </aside>
 
@@ -90,7 +102,7 @@
               <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
               </svg>
-              <span>asadpetwalker/DFPuter ↗</span>
+              <span>asadpetwalker/DFPuter</span>
             </a>
           </div>
 
@@ -126,7 +138,7 @@
           <div class="dfp-grid-2">
             <div class="dfp-section">
               <div class="dfp-sec-head">
-                <h3>03 : Instruction Word &amp; Flags</h3>
+                <h3>03 : Instruction Word and Flags</h3>
               </div>
               <table class="bitfield-table" aria-label="16-bit Instruction Format">
                 <tr>
@@ -160,7 +172,7 @@
 
             <div class="dfp-section">
               <div class="dfp-sec-head">
-                <h3>04 : Architecture &amp; 7-State FSM</h3>
+                <h3>04 : Architecture and 7-State FSM</h3>
               </div>
               <p>
                 Initially I wanted to implement a full RV32I, but that would've been too complex and more importantly slow for me to have implemented it to the letter of the law at the pace I was currently going at, so I generalized the architecture. I decided to implement it as a finite state machine with 7 states:
@@ -268,8 +280,8 @@
               </thead>
               <tbody>
                 <tr><td class="isa-code">8'h00</td><td class="isa-mnem">SPI_NOP</td><td class="isa-args">QSPI</td><td class="isa-flags">-</td><td>Idle / No operation</td></tr>
-                <tr><td class="isa-code">8'h01</td><td class="isa-mnem">SPI_WRITE</td><td class="isa-args">QSPI</td><td class="isa-flags">MOSI -> RAM</td><td>Write RAM via SPI</td></tr>
-                <tr><td class="isa-code">8'h02</td><td class="isa-mnem">SPI_READ</td><td class="isa-args">QSPI</td><td class="isa-flags">RAM -> MISO</td><td>Read RAM via SPI</td></tr>
+                <tr><td class="isa-code">8'h01</td><td class="isa-mnem">SPI_WRITE</td><td class="isa-args">QSPI</td><td class="isa-flags">MOSI to RAM</td><td>Write RAM via SPI</td></tr>
+                <tr><td class="isa-code">8'h02</td><td class="isa-mnem">SPI_READ</td><td class="isa-args">QSPI</td><td class="isa-flags">RAM to MISO</td><td>Read RAM via SPI</td></tr>
                 <tr><td class="isa-code">8'h03</td><td class="isa-mnem">SPI_EXEC</td><td class="isa-args">QSPI</td><td class="isa-flags">Control</td><td>Begin CPU execution</td></tr>
                 <tr><td class="isa-code">8'h04</td><td class="isa-mnem">SPI_EXEC_ADDR</td><td class="isa-args">QSPI</td><td class="isa-flags">Control</td><td>Execute at target address</td></tr>
                 <tr><td class="isa-code">8'h05</td><td class="isa-mnem">SPI_HALT</td><td class="isa-args">QSPI</td><td class="isa-flags">Control</td><td>Halt CPU</td></tr>
@@ -277,7 +289,7 @@
             </table>
 
             <div style="padding-top:4px;">
-              <button id="btn-toggle-rtl" class="ui-btn" type="button">Show ControlUnit.v &amp; defines.vh ▾</button>
+              <button id="btn-toggle-rtl" class="ui-btn" type="button">View ControlUnit.v and defines.vh</button>
             </div>
             <pre id="rtl-source-box" class="rtl-code"><code>`default_nettype none
 
@@ -393,7 +405,7 @@ endmodule</code></pre>
               <svg id="gtkwave-fallback" style="display:none; width:100%; min-width:820px; height:auto;" viewBox="0 0 1000 255">
                 <rect x="0" y="0" width="1000" height="255" fill="#000000" />
                 <rect x="0" y="0" width="142" height="255" fill="#000000" stroke="#3b424c" stroke-width="1" />
-                <g font-family="Iosevka, monospace" font-size="11" fill="#d0d7de" text-anchor="end">
+                <g font-family="Josefin Sans, sans-serif" font-size="11" fill="#d0d7de" text-anchor="end">
                   <text x="134" y="34">clk = 1</text>
                   <text x="134" y="54">spi_sck = 0</text>
                   <text x="134" y="74">spi_cs_n = 1</text>
@@ -407,8 +419,8 @@ endmodule</code></pre>
                   <text x="134" y="246">gpio_out[7:0] = 00</text>
                 </g>
                 <line x1="142" y1="18" x2="1000" y2="18" stroke="#444c56" stroke-width="1" />
-                <text x="330" y="13" font-family="Iosevka, monospace" font-size="10.5" fill="#9da7b3">486 us</text>
-                <text x="670" y="13" font-family="Iosevka, monospace" font-size="10.5" fill="#9da7b3">487 us</text>
+                <text x="330" y="13" font-family="Josefin Sans, sans-serif" font-size="10.5" fill="#9da7b3">486 us</text>
+                <text x="670" y="13" font-family="Josefin Sans, sans-serif" font-size="10.5" fill="#9da7b3">487 us</text>
                 <line x1="168" y1="18" x2="168" y2="255" stroke="#d9534f" stroke-width="1" />
                 <line x1="330" y1="18" x2="330" y2="255" stroke="#3b5bdb" stroke-width="1" />
                 <line x1="670" y1="18" x2="670" y2="255" stroke="#3b5bdb" stroke-width="1" />
@@ -425,14 +437,18 @@ endmodule</code></pre>
           <div class="dfp-section">
             <div class="dfp-sec-head">
               <h3>07 : GDS Layout Viewer</h3>
-              <a class="ui-btn" href="https://asadpetwalker.github.io/DFPuter/" target="_blank" rel="noopener noreferrer">Open Viewer ↗</a>
+              <a class="ui-btn" href="https://asadpetwalker.github.io/DFPuter/" target="_blank" rel="noopener noreferrer">Open Viewer</a>
             </div>
-            <iframe
-              class="gds-iframe"
-              src="https://asadpetwalker.github.io/DFPuter/"
-              title="DFPuter GDS Layout Viewer"
-              loading="lazy"
-            ></iframe>
+            <div class="iframe-wrap">
+              <div id="gds-loading" class="iframe-loading">Loading GDS layout viewer...</div>
+              <iframe
+                id="gds-iframe"
+                class="gds-iframe"
+                src="https://asadpetwalker.github.io/DFPuter/"
+                title="DFPuter GDS Layout Viewer"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
 
           <div class="dfp-section">
@@ -500,7 +516,7 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
 
           <div class="dfp-section">
             <div class="dfp-sec-head">
-              <h3>09 : Conclusion &amp; Next Steps</h3>
+              <h3>09 : Conclusion and Next Steps</h3>
             </div>
             <p>
               This was a fun and very challenging experience for me. It's by far one of the widest scale projects I've ever worked on by hand, and definitely top 2 complexity.
@@ -509,126 +525,6 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
               I think the next project I'd like to try would be to make a proper RV32I CPU, with either a CORDIC or a Matrix accelerator, since trigonometry and linear algebra are particularly fun to optimize. Perhaps after that graphics driver too.
             </p>
           </div>
-        </div>
-      </main>
-    </div>
-  </div>
-  <script src="app.js"></script>
-</body>
-</html>
-```
-
-**`index.html`**
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>asadpetwalker - Portfolio</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body data-page="root">
-  <div class="app-shell">
-    <header class="top-bar">
-      <nav class="top-tabs" aria-label="Sheet Tabs">
-        <div class="top-tab-wrap active">
-          <a class="top-tab" href="index.html">Root</a>
-        </div>
-        <div class="top-tab-wrap">
-          <a class="top-tab" href="projects.html">Projects</a>
-        </div>
-        <div id="tab-wrap-verilog" class="top-tab-wrap hidden">
-          <a class="top-tab" href="dfputer.html">dfputer.sch</a>
-          <button id="btn-close-verilog" class="tab-close" type="button" title="Close tab">×</button>
-        </div>
-        <div class="top-tab-wrap">
-          <a class="top-tab" href="about.html">About Me</a>
-        </div>
-        <div class="top-tab-wrap">
-          <a class="top-tab" href="contact.html">Contact</a>
-        </div>
-        <div class="top-tab-wrap">
-          <a class="top-tab" href="resume.html">Resume</a>
-        </div>
-      </nav>
-    </header>
-
-    <div class="workspace">
-      <aside class="hierarchy-panel" aria-label="Schematic Hierarchy">
-        <div>
-          <div class="hierarchy-header">Schematic Hierarchy</div>
-          <div class="hierarchy-tree">
-            <div class="tree-row">
-              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true">▾</button>
-              <a class="tree-item active" href="index.html">
-                <span class="sheet-icon"></span> Root
-              </a>
-            </div>
-            <div id="root-children" class="tree-children">
-              <div class="tree-row tree-indent-1">
-                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true">▾</button>
-                <a class="tree-item" href="projects.html">
-                  <span class="sheet-icon"></span> ../Projects
-                </a>
-              </div>
-              <div id="projects-children" class="tree-children">
-                <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
-                  <span class="sheet-icon"></span> ../DFPuter
-                </a>
-              </div>
-              <div class="tree-row tree-indent-1">
-                <span style="width:20px; flex-shrink:0;"></span>
-                <a class="tree-item" href="about.html">
-                  <span class="sheet-icon"></span> ../About Me
-                </a>
-              </div>
-              <div class="tree-row tree-indent-1">
-                <span style="width:20px; flex-shrink:0;"></span>
-                <a class="tree-item" href="contact.html">
-                  <span class="sheet-icon"></span> ../Contact
-                </a>
-              </div>
-              <div class="tree-row tree-indent-1">
-                <span style="width:20px; flex-shrink:0;"></span>
-                <a class="tree-item" href="resume.html">
-                  <span class="sheet-icon"></span> ../Resume
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sidebar-footer">
-          <button id="btn-theme" class="ui-btn" type="button" title="Toggle Dark / Light Schematic">◐ Theme</button>
-        </div>
-      </aside>
-
-      <main class="sheet-stage">
-        <div class="svg-viewport-wrap">
-          <div class="zoom-controls">
-            <button id="btn-zoom-out" class="ui-btn" type="button" title="Zoom Out">-</button>
-            <button id="btn-zoom-reset" class="ui-btn" type="button" title="Reset Zoom">100%</button>
-            <button id="btn-zoom-in" class="ui-btn" type="button" title="Zoom In">+</button>
-          </div>
-
-          <svg id="root-svg" class="schematic-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet"
-               data-title="PORTFOLIO" data-sheet="/" data-file="root.sch" data-id="1/1">
-            <defs>
-              <pattern id="kicad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="0" cy="0" r="1.15" fill="var(--wdark-grid)" />
-              </pattern>
-            </defs>
-            <g id="svg-viewport">
-              <g id="worksheet-layer"></g>
-              <text x="180" y="108" class="svg-text-owner">asadpetwalker</text>
-              <polyline id="main-bus" class="svg-bus-line" points="180,120 580,120 600,140 600,410" />
-              <text x="180" y="150" class="svg-portfolio-bus-label">PORTFOLIO_BUS[3:0]</text>
-              <g id="wires-layer"></g>
-              <g id="modules-layer"></g>
-            </g>
-          </svg>
         </div>
       </main>
     </div>

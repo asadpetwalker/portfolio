@@ -5,10 +5,20 @@
   }
 
   const btnTheme = document.getElementById("btn-theme");
+  const themeLabel = document.getElementById("theme-label");
+  function syncThemeLabel() {
+    if (!themeLabel) return;
+    themeLabel.textContent = document.body.classList.contains("theme-light")
+      ? "Theme: Light"
+      : "Theme: Dark";
+  }
+  syncThemeLabel();
+
   if (btnTheme) {
     btnTheme.addEventListener("click", () => {
       const isLight = document.body.classList.toggle("theme-light");
       localStorage.setItem("kicad_theme", isLight ? "light" : "dark");
+      syncThemeLabel();
     });
   }
 
@@ -47,7 +57,6 @@
   if (btnToggleRoot && rootChildren) {
     if (sessionStorage.getItem("rootCollapsed") === "1") {
       rootChildren.classList.add("collapsed");
-      btnToggleRoot.textContent = "▸";
       btnToggleRoot.setAttribute("aria-expanded", "false");
     }
 
@@ -55,7 +64,6 @@
       e.stopPropagation();
       const collapsed = rootChildren.classList.toggle("collapsed");
       sessionStorage.setItem("rootCollapsed", collapsed ? "1" : "0");
-      btnToggleRoot.textContent = collapsed ? "▸" : "▾";
       btnToggleRoot.setAttribute("aria-expanded", String(!collapsed));
     });
   }
@@ -65,7 +73,6 @@
   if (btnToggleProjects && projectsChildren) {
     if (sessionStorage.getItem("projectsCollapsed") === "1") {
       projectsChildren.classList.add("collapsed");
-      btnToggleProjects.textContent = "▸";
       btnToggleProjects.setAttribute("aria-expanded", "false");
     }
 
@@ -73,7 +80,6 @@
       e.stopPropagation();
       const collapsed = projectsChildren.classList.toggle("collapsed");
       sessionStorage.setItem("projectsCollapsed", collapsed ? "1" : "0");
-      btnToggleProjects.textContent = collapsed ? "▸" : "▾";
       btnToggleProjects.setAttribute("aria-expanded", String(!collapsed));
     });
   }
@@ -84,8 +90,16 @@
     btnToggleRtl.addEventListener("click", () => {
       const open = rtlSourceBox.classList.toggle("open");
       btnToggleRtl.textContent = open
-        ? "Hide ControlUnit.v & defines.vh ▴"
-        : "Show ControlUnit.v & defines.vh ▾";
+        ? "Hide ControlUnit.v and defines.vh"
+        : "View ControlUnit.v and defines.vh";
+    });
+  }
+
+  const gdsIframe = document.getElementById("gds-iframe");
+  const gdsLoading = document.getElementById("gds-loading");
+  if (gdsIframe && gdsLoading) {
+    gdsIframe.addEventListener("load", () => {
+      gdsLoading.classList.add("done");
     });
   }
 
@@ -115,7 +129,7 @@
           txt.setAttribute("x", x1 + 6);
           txt.setAttribute("y", yMid + 3.5);
           txt.setAttribute("fill", "#ffffff");
-          txt.setAttribute("font-family", "Iosevka, monospace");
+          txt.setAttribute("font-family", "Josefin Sans, sans-serif");
           txt.setAttribute("font-size", "10");
           txt.textContent = label;
           busesG.appendChild(txt);
@@ -178,7 +192,6 @@
 
     layerEl.innerHTML = "";
     layerEl.appendChild(createSvgEl("rect", { x: 40, y: 40, width: 1120, height: 600, fill: "url(#kicad-grid)" }));
-    layerEl.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 1160, height: 640, class: "svg-worksheet-outer-shadow" }));
     layerEl.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 1160, height: 640, class: "svg-worksheet-line" }));
     layerEl.appendChild(createSvgEl("rect", { x: 40, y: 40, width: 1120, height: 600, class: "svg-worksheet-line" }));
 
@@ -226,25 +239,25 @@
       tb.appendChild(el);
     };
 
-    addTbTxt(806, 574, "File:", "svg-tb-label");
-    addTbTxt(846, 574, file, "svg-tb-value");
-    addTbTxt(1026, 574, "Size:", "svg-tb-label");
-    addTbTxt(1062, 574, "A4", "svg-tb-value");
+    addTbTxt(808, 574, "File:", "svg-tb-label");
+    addTbTxt(852, 574, file, "svg-tb-value");
+    addTbTxt(1028, 574, "Size:", "svg-tb-label");
+    addTbTxt(1064, 574, "A4", "svg-tb-value");
 
-    addTbTxt(806, 594, "Title:", "svg-tb-label");
-    addTbTxt(846, 594, title, "svg-tb-value");
-    addTbTxt(1026, 594, "Rev:", "svg-tb-label");
-    addTbTxt(1062, 594, "1.0", "svg-tb-value");
+    addTbTxt(808, 594, "Title:", "svg-tb-label");
+    addTbTxt(852, 594, title, "svg-tb-value");
+    addTbTxt(1028, 594, "Rev:", "svg-tb-label");
+    addTbTxt(1064, 594, "1.0", "svg-tb-value");
 
-    addTbTxt(806, 614, "Sheet:", "svg-tb-label");
-    addTbTxt(846, 614, sheet, "svg-tb-value");
-    addTbTxt(1026, 614, "Id:", "svg-tb-label");
-    addTbTxt(1062, 614, idStr, "svg-tb-value");
+    addTbTxt(808, 614, "Sheet:", "svg-tb-label");
+    addTbTxt(852, 614, sheet, "svg-tb-value");
+    addTbTxt(1028, 614, "Id:", "svg-tb-label");
+    addTbTxt(1064, 614, idStr, "svg-tb-value");
 
-    addTbTxt(806, 634, "Designer:", "svg-tb-label");
-    addTbTxt(866, 634, "Asad Patwekar", "svg-tb-value");
-    addTbTxt(1026, 634, "Date:", "svg-tb-label");
-    addTbTxt(1062, 634, "2026-11", "svg-tb-value");
+    addTbTxt(808, 634, "Designer:", "svg-tb-label");
+    addTbTxt(868, 634, "Asad Patwekar", "svg-tb-value");
+    addTbTxt(1028, 634, "Date:", "svg-tb-label");
+    addTbTxt(1064, 634, "2026-11", "svg-tb-value");
 
     layerEl.appendChild(tb);
   }
@@ -613,7 +626,6 @@
 
   function buildHierSheetNode(m) {
     const g = createSvgEl("g", { class: "submodule-group", "data-mod-id": m.id });
-    const shadowRect = createSvgEl("rect", { width: m.w, height: m.h, class: "submod-shadow-rect" });
     const rect = createSvgEl("rect", { width: m.w, height: m.h, class: "submod-rect" });
     const sheetName = createSvgEl("text", { class: "submod-sheet-name" });
     sheetName.textContent = m.label;
@@ -628,13 +640,11 @@
     const refTxt = createSvgEl("text", { class: "submod-under-ref" });
     refTxt.textContent = m.ref;
 
-    g.append(shadowRect, rect, sheetName, pin, pinLbl, fileTxt, refTxt);
-    return { g, shadowRect, rect, sheetName, pin, pinLbl, fileTxt, refTxt };
+    g.append(rect, sheetName, pin, pinLbl, fileTxt, refTxt);
+    return { g, rect, sheetName, pin, pinLbl, fileTxt, refTxt };
   }
 
   function updateHierSheetNode(el, m, isLeft, px, py) {
-    el.shadowRect.setAttribute("x", m.x);
-    el.shadowRect.setAttribute("y", m.y);
     el.rect.setAttribute("x", m.x);
     el.rect.setAttribute("y", m.y);
 
