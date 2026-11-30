@@ -1,8 +1,7 @@
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/iosevka/400.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/iosevka/700.css");
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 :root {
-  --site-font: "Iosevka", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --site-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --bg-dark: rgb(36, 40, 48);
   --bg-surface: rgb(28, 31, 38);
