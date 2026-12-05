@@ -25,6 +25,10 @@
           <a class="top-tab" href="dfputer.html">dfputer.sch</a>
           <button id="btn-close-verilog" class="tab-close" type="button" aria-label="Close dfputer tab">x</button>
         </div>
+        <div id="tab-wrap-pw32i" class="top-tab-wrap hidden">
+          <a class="top-tab" href="pw32i.html">pw32i.sch</a>
+          <button id="btn-close-pw32i" class="tab-close" type="button" aria-label="Close pw32i tab">x</button>
+        </div>
         <div class="top-tab-wrap">
           <a class="top-tab" href="about.html">About Me</a>
         </div>
@@ -62,6 +66,9 @@
               <div id="projects-children" class="tree-children">
                 <a class="tree-item tree-indent-2 active" href="dfputer.html" data-open-dfputer>
                   <span class="sheet-icon"></span> ../DFPuter
+                </a>
+                <a class="tree-item tree-indent-2" href="pw32i.html" data-open-pw32i>
+                  <span class="sheet-icon"></span> ../PW32I
                 </a>
               </div>
               <div class="tree-row tree-indent-1">
@@ -525,6 +532,145 @@ Done! Final uo_out = 0x5F (95), expected 0x5F (95)
               I think the next project I'd like to try would be to make a proper RV32I CPU, with either a CORDIC or a Matrix accelerator, since trigonometry and linear algebra are particularly fun to optimize. Perhaps after that graphics driver too.
             </p>
           </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+```
+
+---
+
+### 4. `about.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Asad Patwekar (asadpetwalker)." />
+  <meta property="og:title" content="About Me | Asad Patwekar" />
+  <meta property="og:description" content="About Asad Patwekar (asadpetwalker)." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23282c34'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23c678dd' stroke-width='1.5'/%3E%3Cline x1='8' y1='2' x2='8' y2='14' stroke='%2361afef' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>About Me | Asad Patwekar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="about">
+  <div class="app-shell">
+    <header class="top-bar">
+      <nav class="top-tabs" aria-label="Sheet Tabs">
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="index.html">Root</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="projects.html">Projects</a>
+        </div>
+        <div id="tab-wrap-verilog" class="top-tab-wrap hidden">
+          <a class="top-tab" href="dfputer.html">dfputer.sch</a>
+          <button id="btn-close-verilog" class="tab-close" type="button" aria-label="Close dfputer tab">x</button>
+        </div>
+        <div id="tab-wrap-pw32i" class="top-tab-wrap hidden">
+          <a class="top-tab" href="pw32i.html">pw32i.sch</a>
+          <button id="btn-close-pw32i" class="tab-close" type="button" aria-label="Close pw32i tab">x</button>
+        </div>
+        <div class="top-tab-wrap active">
+          <a class="top-tab" href="about.html">About Me</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="contact.html">Contact</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="resume.html">Resume</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <aside class="hierarchy-panel" aria-label="Schematic Hierarchy">
+        <div>
+          <div class="hierarchy-header">Schematic Hierarchy</div>
+          <div class="hierarchy-tree">
+            <div class="tree-row">
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Root children">
+                <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+              </button>
+              <a class="tree-item" href="index.html">
+                <span class="sheet-icon"></span> Root
+              </a>
+            </div>
+            <div id="root-children" class="tree-children">
+              <div class="tree-row tree-indent-1">
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Projects children">
+                  <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+                </button>
+                <a class="tree-item" href="projects.html">
+                  <span class="sheet-icon"></span> ../Projects
+                </a>
+              </div>
+              <div id="projects-children" class="tree-children">
+                <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
+                  <span class="sheet-icon"></span> ../DFPuter
+                </a>
+                <a class="tree-item tree-indent-2" href="pw32i.html" data-open-pw32i>
+                  <span class="sheet-icon"></span> ../PW32I
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item active" href="about.html">
+                  <span class="sheet-icon"></span> ../About Me
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="contact.html">
+                  <span class="sheet-icon"></span> ../Contact
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="resume.html">
+                  <span class="sheet-icon"></span> ../Resume
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="btn-theme" class="ui-btn" type="button">
+            <svg class="btn-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" /><path d="M8 3v10" /></svg>
+            <span id="theme-label">Theme: Dark</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="sheet-stage">
+        <div class="svg-viewport-wrap">
+          <div class="zoom-controls">
+            <button id="btn-zoom-out" class="ui-btn" type="button" aria-label="Zoom Out">-</button>
+            <button id="btn-zoom-reset" class="ui-btn" type="button">100%</button>
+            <button id="btn-zoom-in" class="ui-btn" type="button" aria-label="Zoom In">+</button>
+          </div>
+
+          <svg id="static-svg" class="schematic-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet"
+               data-title="ABOUT ME" data-sheet="/About Me" data-file="about_me.sch" data-id="3/5">
+            <defs>
+              <pattern id="kicad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="0" cy="0" r="1.15" fill="var(--wdark-grid)" />
+              </pattern>
+            </defs>
+            <g id="svg-viewport">
+              <g id="worksheet-layer"></g>
+              <rect x="440" y="260" width="320" height="120" class="submod-rect" />
+              <text x="600" y="306" text-anchor="middle" class="submod-under-ref">// About Me</text>
+              <text x="600" y="338" text-anchor="middle" class="submod-sheet-name" style="font-size:20px;">UNDER CONSTRUCTION</text>
+            </g>
+          </svg>
         </div>
       </main>
     </div>

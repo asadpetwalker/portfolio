@@ -25,18 +25,32 @@
   const currentPage = document.body.dataset.page || "root";
   const tabWrapVerilog = document.getElementById("tab-wrap-verilog");
   const btnCloseVerilog = document.getElementById("btn-close-verilog");
+  const tabWrapPw32i = document.getElementById("tab-wrap-pw32i");
+  const btnClosePw32i = document.getElementById("btn-close-pw32i");
 
   if (currentPage === "dfputer") {
     sessionStorage.setItem("dfputerTabOpen", "1");
+  }
+  if (currentPage === "pw32i") {
+    sessionStorage.setItem("pw32iTabOpen", "1");
   }
 
   if (tabWrapVerilog && sessionStorage.getItem("dfputerTabOpen") === "1") {
     tabWrapVerilog.classList.remove("hidden");
   }
+  if (tabWrapPw32i && sessionStorage.getItem("pw32iTabOpen") === "1") {
+    tabWrapPw32i.classList.remove("hidden");
+  }
 
   document.querySelectorAll("[data-open-dfputer]").forEach(el => {
     el.addEventListener("click", () => {
       sessionStorage.setItem("dfputerTabOpen", "1");
+    });
+  });
+
+  document.querySelectorAll("[data-open-pw32i]").forEach(el => {
+    el.addEventListener("click", () => {
+      sessionStorage.setItem("pw32iTabOpen", "1");
     });
   });
 
@@ -47,6 +61,18 @@
       sessionStorage.removeItem("dfputerTabOpen");
       tabWrapVerilog.classList.add("hidden");
       if (currentPage === "dfputer") {
+        window.location.href = "projects.html";
+      }
+    });
+  }
+
+  if (btnClosePw32i && tabWrapPw32i) {
+    btnClosePw32i.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      sessionStorage.removeItem("pw32iTabOpen");
+      tabWrapPw32i.classList.add("hidden");
+      if (currentPage === "pw32i") {
         window.location.href = "projects.html";
       }
     });
@@ -895,7 +921,7 @@
 
     const DEFAULT_PROJ = [
       { id: "dfputer", href: "dfputer.html", ref: "U1", label: "DFPuter", file: "dfputer.sch", pinName: "CLK/IO", x: 460, y: 80,  w: 160, h: 100 },
-      { id: "todo1",   href: "",             ref: "U2", label: "TODO",    file: "todo_1.sch",  pinName: "BUS",    x: 460, y: 260, w: 160, h: 100 },
+      { id: "pw32i",   href: "pw32i.html",   ref: "U2", label: "PW32I",   file: "pw32i.sch",   pinName: "SPI/IO", x: 460, y: 260, w: 160, h: 100 },
       { id: "todo2",   href: "",             ref: "U3", label: "TODO",    file: "todo_2.sch",  pinName: "BUS",    x: 460, y: 440, w: 160, h: 100 }
     ];
 
@@ -910,7 +936,7 @@
     ];
 
     try {
-      const saved = JSON.parse(sessionStorage.getItem("projLayout_v1") || "null");
+      const saved = JSON.parse(sessionStorage.getItem("projLayout_v2") || "null");
       if (saved) {
         if (typeof saved.busX === "number") busX = saved.busX;
         if (typeof saved.busYTop === "number") busYTop = saved.busYTop;
@@ -977,7 +1003,7 @@
     function saveProjLayout() {
       const mods = {};
       for (const m of projMods) mods[m.id] = { x: m.x, y: m.y };
-      sessionStorage.setItem("projLayout_v1", JSON.stringify({ busX, busYTop, mods }));
+      sessionStorage.setItem("projLayout_v2", JSON.stringify({ busX, busYTop, mods }));
     }
 
     function attachProjModDrag(nodeObj, mod) {
@@ -1025,6 +1051,7 @@
             saveProjLayout();
           } else if (mod.href) {
             if (mod.id === "dfputer") sessionStorage.setItem("dfputerTabOpen", "1");
+            if (mod.id === "pw32i") sessionStorage.setItem("pw32iTabOpen", "1");
             window.location.href = mod.href;
           }
         };

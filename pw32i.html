@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PW32I: a 32-bit RV32I Verilog CPU with SPI programmer, 4-bank SRAM, 7-state FSM, and GDS layout by Asad Patwekar." />
+  <meta property="og:title" content="PW32I 32-bit RV32I Verilog CPU | Asad Patwekar" />
+  <meta property="og:description" content="Architecture writeup, RV32I ISA reference, and GDS layout viewer for PW32I." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23242830'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23743c42' stroke-width='1'/%3E%3Cline x1='8' y1='2' x2='8' y2='14' stroke='%235490c2' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <title>PW32I | Asad Patwekar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="pw32i">
+  <div class="app-shell">
+    <header class="top-bar">
+      <nav class="top-tabs" aria-label="Sheet Tabs">
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="index.html">Root</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="projects.html">Projects</a>
+        </div>
+        <div id="tab-wrap-verilog" class="top-tab-wrap hidden">
+          <a class="top-tab" href="dfputer.html">dfputer.sch</a>
+          <button id="btn-close-verilog" class="tab-close" type="button" aria-label="Close dfputer tab">x</button>
+        </div>
+        <div id="tab-wrap-pw32i" class="top-tab-wrap active">
+          <a class="top-tab" href="pw32i.html">pw32i.sch</a>
+          <button id="btn-close-pw32i" class="tab-close" type="button" aria-label="Close pw32i tab">x</button>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="about.html">About Me</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="contact.html">Contact</a>
+        </div>
+        <div class="top-tab-wrap">
+          <a class="top-tab" href="resume.html">Resume</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="workspace">
+      <aside class="hierarchy-panel" aria-label="Schematic Hierarchy">
+        <div>
+          <div class="hierarchy-header">Schematic Hierarchy</div>
+          <div class="hierarchy-tree">
+            <div class="tree-row">
+              <button id="btn-toggle-root" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Root children">
+                <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+              </button>
+              <a class="tree-item" href="index.html">
+                <span class="sheet-icon"></span> Root
+              </a>
+            </div>
+            <div id="root-children" class="tree-children">
+              <div class="tree-row tree-indent-1">
+                <button id="btn-toggle-projects" class="tree-toggle" type="button" aria-expanded="true" aria-label="Toggle Projects children">
+                  <svg class="chev-svg" viewBox="0 0 10 10"><polyline points="2,3 5,7 8,3" /></svg>
+                </button>
+                <a class="tree-item" href="projects.html">
+                  <span class="sheet-icon"></span> ../Projects
+                </a>
+              </div>
+              <div id="projects-children" class="tree-children">
+                <a class="tree-item tree-indent-2" href="dfputer.html" data-open-dfputer>
+                  <span class="sheet-icon"></span> ../DFPuter
+                </a>
+                <a class="tree-item tree-indent-2 active" href="pw32i.html" data-open-pw32i>
+                  <span class="sheet-icon"></span> ../PW32I
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="about.html">
+                  <span class="sheet-icon"></span> ../About Me
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="contact.html">
+                  <span class="sheet-icon"></span> ../Contact
+                </a>
+              </div>
+              <div class="tree-row tree-indent-1">
+                <span style="width:20px; flex-shrink:0;"></span>
+                <a class="tree-item" href="resume.html">
+                  <span class="sheet-icon"></span> ../Resume
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="btn-theme" class="ui-btn" type="button">
+            <svg class="btn-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" /><path d="M8 3v10" /></svg>
+            <span id="theme-label">Theme: Dark</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="sheet-stage scroll-stage">
+        <div class="dfp-container">
+          <div class="subsheet-banner">
+            <h2>/Projects/PW32I : 32-bit RV32I Verilog CPU</h2>
+            <a class="github-link-btn" href="https://github.com/asadpetwalker/PW32I" target="_blank" rel="noopener noreferrer">
+              <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+              <span>asadpetwalker/PW32I</span>
+            </a>
+          </div>
+
+          <div class="dfp-grid-2">
+            <div class="dfp-section">
+              <div class="dfp-sec-head">
+                <h3>01 : Introduction</h3>
+              </div>
+              <p>
+                PW32I is a 32-bit RISC-V (RV32I) CPU with 32-bit wide instructions, built for Tiny Tapeout on the GF180MCU (<code>gf180mcuD</code>) process.
+              </p>
+              <p>
+                After building my first 16-bit custom CPU (<a href="dfputer.html" style="color:var(--color-bus);">DFPuter</a>), my next goal after that was to implement a proper RISC-V based CPU, with all of the features and structural architecture that'll make it a proper, usable CPU.
+              </p>
+            </div>
+
+            <div class="dfp-section">
+              <div class="dfp-sec-head">
+                <h3>02 : Specs</h3>
+              </div>
+              <p>
+                <strong>Architecture:</strong> 32-bit RV32I CPU (<code>32 × 32-bit</code> registers <code>x0</code>–<code>x31</code>, with <code>x0</code> hardwired to <code>0</code>)
+              </p>
+              <p>
+                <strong>Programmer:</strong> 3-wire SPI Loader (<code>CS_N</code>, <code>SCK</code>, <code>MOSI</code>) + <code>EN_RUN</code> mode pin
+              </p>
+              <p>
+                <strong>Memory:</strong> 1 KB of SRAM across 4× <code>256x8</code> (<code>gf180mcu_ocd_ip_sram__sram256x8m8wm1</code>) blocks
+              </p>
+              <p>
+                <strong>Control &amp; Clock:</strong> 7-state Finite State Machine (FSM) targeting a <code>20 MHz</code> clock
+              </p>
+            </div>
+          </div>
+
+          <div class="dfp-grid-2">
+            <div class="dfp-section">
+              <div class="dfp-sec-head">
+                <h3>03 : Instruction Word Formats &amp; SPI Pinout</h3>
+              </div>
+              <table class="bitfield-table" aria-label="32-bit RV32I R-type Instruction Format">
+                <tr>
+                  <th>[31:25]</th>
+                  <th>[24:20]</th>
+                  <th>[19:15]</th>
+                  <th>[14:12]</th>
+                  <th>[11:7]</th>
+                  <th>[6:0]</th>
+                </tr>
+                <tr>
+                  <td>funct7</td>
+                  <td>rs2</td>
+                  <td>rs1</td>
+                  <td>funct3</td>
+                  <td>rd</td>
+                  <td class="op-cell">opcode</td>
+                </tr>
+              </table>
+              <p>
+                To program it with SPI, merely write the bytes in little-endian while <code>cs_n</code> and <code>en_run</code> are low, then raise both <code>en_run</code> and <code>cs_n</code> high in order to enter execute mode.
+              </p>
+              <table class="isa-table">
+                <tr>
+                  <th style="width:20%;">Pin</th>
+                  <th style="width:18%;">Signal</th>
+                  <th style="width:62%;">Description</th>
+                </tr>
+                <tr><td class="isa-code">ui_in[0]</td><td class="isa-mnem">cs_n</td><td>Active-low SPI chip select</td></tr>
+                <tr><td class="isa-code">ui_in[1]</td><td class="isa-mnem">sck</td><td>SPI clock</td></tr>
+                <tr><td class="isa-code">ui_in[2]</td><td class="isa-mnem">mosi</td><td>SPI serial data in</td></tr>
+                <tr><td class="isa-code">ui_in[3]</td><td class="isa-mnem">en_run</td><td>Run enable (<code>cs_n &amp; en_run</code> starts CPU execution)</td></tr>
+                <tr><td class="isa-code">uo_out[7:0]</td><td class="isa-mnem">sram_q0</td><td>Low byte of SRAM bank 0 (<code>Q</code> output)</td></tr>
+              </table>
+            </div>
+
+            <div class="dfp-section">
+              <div class="dfp-sec-head">
+                <h3>04 : Architecture and 7-State FSM</h3>
+              </div>
+              <p>
+                To keep 1-cycle 32-bit instruction fetches while closing 20 MHz timing and routing cleanly inside <code>3x4</code> tiles, the datapath uses three key optimizations:
+              </p>
+              <p>
+                1. The memory is stored in 4 distinct SRAM blocks so instructions can be fetched in one clock cycle.<br />
+                2. The 32 registers are organized into 4 banks of 8 registers, with asynchronous resets (<code>dffrnq</code>).<br />
+                3. The instructions which require 32-bit adders (<code>ADD</code>, <code>SUB</code>, <code>ADDI</code>, <code>JALR</code>, <code>LOAD</code>, <code>STORE</code>) are combined into a singular ALU sum, the shifters/barrel shifters are shared, and there is a shared signed/unsigned comparator.
+              </p>
+
+              <ul class="fsm-list">
+                <li class="fsm-item"><strong>0 : FETCH (3'h0)</strong>Presents <code>pc[9:2]</code> to all 4 SRAM banks</li>
+                <li class="fsm-item"><strong>1 : DECODE (3'h1)</strong>Latches <code>sram_q_word</code> into <code>instr</code> and reads <code>rs1_dat</code> / <code>rs2_dat</code></li>
+                <li class="fsm-item"><strong>2 : EXECUTE (3'h2)</strong>Evaluates <code>Controller</code>, updates <code>pc</code>, and latches <code>wb_*</code></li>
+                <li class="fsm-item"><strong>3 : HALT (3'h3)</strong>Freezes CPU state on <code>ECALL</code> / <code>EBREAK</code> / illegal opcode</li>
+                <li class="fsm-item"><strong>4 : WRITEBACK (3'h4)</strong>Commits ALU/store results (or latches <code>LOAD</code> data from SRAM)</li>
+                <li class="fsm-item"><strong>5 : MEM_ACCESS (3'h5)</strong>Reads target address from SRAM on <code>LOAD</code> instructions</li>
+                <li class="fsm-item"><strong>6 : LOAD_WB (3'h6)</strong>Commits loaded byte/halfword/word into <code>regs</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dfp-section">
+            <div class="dfp-sec-head">
+              <h3>05 : Instruction Set Architecture (ISA)</h3>
+            </div>
+            <p>
+              PW32I implements the standard 32-bit little-endian <strong>RV32I</strong> base integer instruction set. All decoding, immediate sign-extension, arithmetic, shifting, comparison, and memory byte-lane alignment are handled directly inside <code>Controller</code>.
+            </p>
+
+            <table class="isa-table">
+              <colgroup>
+                <col class="isa-col-hex" />
+                <col class="isa-col-mnem" />
+                <col class="isa-col-args" />
+                <col class="isa-col-flags" />
+                <col class="isa-col-desc" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Hex</th>
+                  <th>Group</th>
+                  <th>Format</th>
+                  <th>Access</th>
+                  <th>Instructions Implemented</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="isa-code">7'h37</td><td class="isa-mnem">LUI</td><td class="isa-args">U-type</td><td class="isa-flags">Reg</td><td><code>LUI</code> (<code>imm_u -&gt; rd</code>)</td></tr>
+                <tr><td class="isa-code">7'h17</td><td class="isa-mnem">AUIPC</td><td class="isa-args">U-type</td><td class="isa-flags">Reg</td><td><code>AUIPC</code> (<code>pc + imm_u -&gt; rd</code>)</td></tr>
+                <tr><td class="isa-code">7'h6F</td><td class="isa-mnem">JAL</td><td class="isa-args">J-type</td><td class="isa-flags">Reg / PC</td><td><code>JAL</code> (<code>pc + 4 -&gt; rd</code>, <code>pc + imm_j -&gt; pc</code>)</td></tr>
+                <tr><td class="isa-code">7'h67</td><td class="isa-mnem">JALR_OP</td><td class="isa-args">I-type</td><td class="isa-flags">Reg / PC</td><td><code>JALR</code> (<code>pc + 4 -&gt; rd</code>, <code>(rs1 + imm_i) &amp; ~1 -&gt; pc</code>)</td></tr>
+                <tr><td class="isa-code">7'h63</td><td class="isa-mnem">BRANCH_OP</td><td class="isa-args">B-type</td><td class="isa-flags">PC</td><td><code>BEQ</code>, <code>BNE</code>, <code>BLT</code>, <code>BGE</code>, <code>BLTU</code>, <code>BGEU</code></td></tr>
+                <tr><td class="isa-code">7'h03</td><td class="isa-mnem">LOAD_OP</td><td class="isa-args">I-type</td><td class="isa-flags">Mem / Reg</td><td><code>LB</code>, <code>LH</code>, <code>LW</code>, <code>LBU</code>, <code>LHU</code></td></tr>
+                <tr><td class="isa-code">7'h23</td><td class="isa-mnem">STORE_OP</td><td class="isa-args">S-type</td><td class="isa-flags">Mem</td><td><code>SB</code>, <code>SH</code>, <code>SW</code></td></tr>
+                <tr><td class="isa-code">7'h13</td><td class="isa-mnem">OP_IMM_OP</td><td class="isa-args">I-type</td><td class="isa-flags">Reg</td><td><code>ADDI</code>, <code>SLTI</code>, <code>SLTIU</code>, <code>XORI</code>, <code>ORI</code>, <code>ANDI</code>, <code>SLLI</code>, <code>SRLI</code>, <code>SRAI</code></td></tr>
+                <tr><td class="isa-code">7'h33</td><td class="isa-mnem">OP_REG_OP</td><td class="isa-args">R-type</td><td class="isa-flags">Reg</td><td><code>ADD</code>, <code>SUB</code>, <code>SLL</code>, <code>SLT</code>, <code>SLTU</code>, <code>XOR</code>, <code>SRL</code>, <code>SRA</code>, <code>OR</code>, <code>AND</code></td></tr>
+                <tr><td class="isa-code">7'h0F</td><td class="isa-mnem">FENCE_OP</td><td class="isa-args">I-type</td><td class="isa-flags">-</td><td><code>FENCE</code> (NOP in single-core in-order execution)</td></tr>
+                <tr><td class="isa-code">7'h73</td><td class="isa-mnem">SYSTEM_OP</td><td class="isa-args">I-type</td><td class="isa-flags">FSM</td><td><code>ECALL</code>, <code>EBREAK</code> (transitions core to <code>HALT</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dfp-section">
+            <div class="dfp-sec-head">
+              <h3>06 : GDS Layout Viewer</h3>
+              <a class="ui-btn" href="https://asadpetwalker.github.io/PW32I/" target="_blank" rel="noopener noreferrer">Open Viewer</a>
+            </div>
+            <div class="iframe-wrap">
+              <div id="gds-loading" class="iframe-loading">Loading GDS layout viewer...</div>
+              <iframe
+                id="gds-iframe"
+                class="gds-iframe"
+                src="https://asadpetwalker.github.io/PW32I/"
+                title="PW32I GDS Layout Viewer"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="dfp-section">
+            <div class="dfp-sec-head">
+              <h3>07 : Conclusion and Next Steps</h3>
+            </div>
+            <p>
+              The main problem I had with this was with routing and architecture optimization, but it also allowed me to make an actually complete architecture with a not terrible ISA.
+            </p>
+            <p>
+              Next, I want to use the fact that I still have a couple opcodes left to add a hardware <strong>CORDIC</strong> or <strong>matrix accelerator</strong> directly onto this RV32I core, since it's pretty versatile.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
